@@ -16,7 +16,7 @@ Also, we rely extensively on conda-env, and Anaconda is threatening to replace t
 Next, the lock files we generate from conda-env's `environment.yml` files are not platform independent, so we can't claim reproducibility across platforms. "One nightmare at a time" is our only response at the moment.
 
 ### [Pipenv](https://github.com/pypa/pipenv)
-We tried. We really did. In the end, while it had some nice features (notably `pipenv shell` for use in Makefiles), it made some decisions which made it less useful for our application. In particular, there's no way to specify the version of python required. This is pretty much a fatal flaw for our use cases.
+We tried. We really did. In the end, while it had some nice features (notably `pipenv shell` for use in Makefiles), it made some decisions which made it less useful for our application. In particular, there's no way to specify the version of python required.  It's also explicity designed for managing application dependencies, *not* libraries. These are pretty much fatal flaws for our use cases.
 
 And for the record, no, it [isn't python's recommended packaging tool](https://np.reddit.com/r/Python/comments/8jd6aq/why_is_pipenv_the_recommended_packaging_tool_by/). We got bit by that claim, too.
 
