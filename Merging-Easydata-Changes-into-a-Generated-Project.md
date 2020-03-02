@@ -46,8 +46,8 @@ git merge easydata
 
 ## Implementations
 This idea has been implemented in code a few different ways:
-* [Cookiecutter PR#1173][https://github.com/cookiecutter/cookiecutter/pull/1173/files]
-* * https://github.com/senseyeio/cupper (based on the below)
+* [Cookiecutter PR#1173](https://github.com/cookiecutter/cookiecutter/pull/1173/files)
+* https://github.com/senseyeio/cupper (based on the below)
 * https://github.com/aroig/cookiecutter-latex-paper/blob/master/%7B%7Bcookiecutter.project_slug%7D%7D/make/cookiecutter-update.py (uses `update-template target, below`)
 * https://github.com/aroig/cookiecutter-latex-paper/blob/master/%7B%7Bcookiecutter.project_slug%7D%7D/Makefile (see `update-template` target)
 
