@@ -5,7 +5,7 @@ Every time we encounter a reproducibility related bug/issue (in our attempts to 
 * (NOTEBOOK-ORDER) Ran notebooks out of order. No indication of where to start, or where to go next.
 * (VARIABLE-SCARCITY) "We'll overwrite our variable (which is generally bad) in order to save on code reuse from the last notebook."
 * (COPIED-NOTEBOOK) Copied notebooks for code reuse, instead of generalizing to functions/module
-* (STALE-COMMENT) Markdown cell(s) copied and wrong. (comments in copied notebooks that weren't updated)
+* (STALE-COMMENT, COPIED-NOTEBOOK) Markdown cell(s) copied and wrong. (comments in copied notebooks that weren't updated)
 * * Markdown cell(s) copied and wrong. (comments in copied notebooks that weren't updated)
 * * Markdown cell(s) copied and wrong. (comments in copied notebooks that weren't updated)
 * (EYEBALL-TEST, PRNG-FAIL) Only way to check if I got the same results was to compare against outputs in the original notebook and images (but the images didn't match because of randomness)
