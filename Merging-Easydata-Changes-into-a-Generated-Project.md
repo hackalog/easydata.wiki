@@ -30,7 +30,7 @@ If no output is given from the above , we will need to create this branch. To do
 git branch easydata `git rev-list --max-parents=0 HEAD`
 ```
 
-## Merging a new `cookiecutter-easydata` into an active project
+## Merging `cookiecutter-easydata` updates into an active project
 Merge the easydata changes into the `easydata` branch:
 ```
 git checkout easydata  # or git workdir ...
