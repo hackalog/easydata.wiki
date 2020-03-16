@@ -1,0 +1,887 @@
+
+== Introduction ==
+Git is a distributed revision control system. This means:
+* It's for '''Revision Control'''; i.e. tracking changes to things. Usually source code, but text-based documents also work well.
+* It's '''distributed''', meaning it requires no centralized infrastructure to use. Every developer has their own repository, though it is possible (and quite simple) to share code between repositories.
+
+Ironically, one of the most common ways of using git is to use some kind of '''centralized repository''' (the '''repo'''). In a company, this is usually a directory on a file server somewhere. In the open source world, this is usually via some kind of web-based repo service like GitHub (or Gitlab, Bitbucket). 
+
+== Glossary ==
+; '''BitBucket''': A web-based central repository service
+; '''GitHub''': A web-based central repository service
+; '''Repository''' (or '''Repo'''): The complete revision history for a set of related files. Note that each developer has their own repo, though parts of this repo may be shared with others.
+; Workflow: A set of '''conventions''' for multi-user development using git. A classic example is [http://nvie.com/posts/a-successful-git-branching-model/ git flow]. Bitbucket has a good document [https://www.atlassian.com/git/tutorials/comparing-workflows comparing workflows].
+
+== Tutorial 1: Introduction ==
+
+===Configuration===
+First you need to initialize your git configuration: 
+<source lang="bash">
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+</source>
+
+A very, '''very''' useful feature (if you use the command line) is colour output:
+<source lang="bash">
+git config --global color.ui auto
+</source>
+
+Note that this was all shorthand for editing your git configuration file directly. To see this:
+<source lang="bash">
+cat ~/.gitconfig
+</source>
+
+A couple of other options might also be useful. If you have a favourite editor, set it. This, for example, uses emacs in non-window (i.e. terminal) mode:
+<source lang="bash">
+git config --global core.editor emacs -nw
+</source>
+
+If you use a Mac, you may want to use the system keychain to store things like ssh keys. To check if you have the helper utility installed:
+<source lang="bash">
+ git credential-osxkeychain
+</source>
+ '''usage: git credential-osxkeychain <get|store|erase>'''
+
+If you don't see the usage line, then download the osxkeychain helper. Google is your friend. 
+
+Finally, configure git to use it:
+<source lang="bash">
+git config --global credential.helper osxkeychain
+</source>
+When you are done, your <tt>.gitconfig</tt> should look something like this:
+
+ cat ~/.gitconfig 
+ '''[user]'''
+ ''' 	name = Your Name'''
+ ''' 	email = your.name@example.com'''
+ '''[credential]'''
+ '''	helper = osxkeychain'''
+ '''[core]'''
+ '''	editor = emacs -nw'''
+ '''[color]'''
+ '''	ui = auto'''
+
+===First steps===
+Once your setup is configured, creating a git repository is as simple as
+ git init
+This will create a <tt>.git</tt> directory that contains the entire git repository, and all revisions. Of course, you haven't added any files or directories to it yet. 
+ git add ''file 1''
+ git add ''file 2''
+ git add ''dir 1''
+You also add files using wildcards. Be careful when doing this, however, to ensure that you don't end up tracking files that you don't want in the repository. When you encounter a file or directory that you wish to exclude from the repository, 
+* simply don't add them to the repository (you will be reminded they are ''untracked'' whenever you do a <tt>git status</tt>, or
+* set up git to explicitly ignore them using <tt>.gitignore</tt> (see below). 
+
+When you think you are ready to import the initial list of files, you can 
+ git commit
+to complete the process of importing them into git. 
+
+If you make a mistake and want to remove files from your git repository: 
+ git rm --cached ''filename''
+This will '''not''' delete the file from your working directory, just the git repository. To understand this in more detail we need to introduce one of the main differences between Git and other revision control systems, the ''git index'', the subject of the second tutorial.
+  
+====Using the .gitignore file====
+It's quite common to have files in your working directory that you don't want under version control. Common examples are build artifacts, editor temporary files, sensitive configuration information such as passwords or keys, etc. You can avoid accidentally committing these, and also avoiding the visual clutter in <tt>git status</tt> output by adding them to a <tt>.gitignore</tt> file. 
+
+This file consists of multiple lines, each containing a pattern. One example might be: 
+ # Editor files
+ *~
+ * .swp
+ # Build aritfacts
+ *.[oa]
+If added into the top-level directory, this will ignore the <tt>*~</tt> and <tt>*.swp</tt> files that Vim leaves behind, as well as any <tt>*.o</tt> and <tt>*.a</tt> generated artifacts, anywhere in that project. <tt>.gitignore</tt> files can also specify more complex path constraints, and can exist in subdirectories to only ignore files below that portion of your tree. 
+
+While a <tt>.gitignore</tt> will work even if not tracked by git, it's best to check it in to your git repository like any other file, so that other checkouts will be able to make use of it.
+
+Actually, let me say that more strongly:
+
+You should '''always''' check in a top-level <tt>.gitignore</tt> as part of every one of your git projects.
+
+For further information, please see <tt>man gitignore</tt>.
+
+====Tutorial Section====
+Change into your project directory
+<source lang="bash">
+cd $SANDBOX/git-tutorial
+</source>
+Now create a new working directory
+<source lang="bash">
+mkdir helloworld
+cd helloworld
+</source>
+
+Initialize the repo
+<source lang="bash">
+git init
+</source>
+Now it's initialized. Run. 
+<source lang="bash">
+git status
+</source>
+and you'll see that it's empty. Running. 
+<source lang="bash">
+git log
+</source>
+will give you an error
+ fatal: bad default revision 'HEAD'
+because there's nothing in that empty repository. 
+
+Now let's add something. 
+<source lang="bash">
+echo "hello world" > helloworld.txt
+</source>
+then
+<source lang="bash">
+git status
+</source>
+shows what hasn't yet been committed. 
+
+Let's add the file now
+<source lang="bash">
+git add helloworld.txt
+</source>
+
+<tt> git status</tt> now show a change to be committed. The file is still pending a commit, so to get it into the repo we need to run:
+<source lang="bash">
+git commit
+</source>
+
+You'll see your favourite editor pop up, and are prompted for a commit message. Note that if you don't get your favourite editer, you can fix that with: 
+<source lang="bash">
+git config --global core.editor emacs # or vim or nano, or...
+</source>
+The commit message should have the following style:
+ First line as a capitalized, short (<50 char) summary
+ A blank line
+ A longer description of the change, wrapped at 72 chars
+To actually commit, save and exit your editor.
+
+If you want to abort your commit before exiting your editor either:
+* delete the entire contents of the message; a blank commit message aborts the commit,
+* cause you editor to exist in error (in vim, :cq; YMMV in other editors).
+
+After your commit, run <tt>git status</tt> to see that there are no pending changes.
+
+== Tutorial 2: Crafting your commits ==
+I think we all know the problem In the morning, we sit down to work on a piece of code, and by the end of the day, our working source tree contains code from several different bugfixes, a handful of features that we are working on, and an experimental patch we promised to test for a someone else. 
+
+In the ''bad old days'' we would either: 
+* not commit anything until all our work-in-progress was done, or
+* commit everything with a brilliant change log entry like "fixes".
+
+Git has a number of features that help us deal with this problem, turning an unintelligible mass of changes into a series of nicely crafted, well documented patches. The key to successfully wrangling your source tree into a series of finely crafted commits is the ''git index''. Before we get to trying it out, let's go over some of the ideas. 
+
+===The Git Index (or Staging Area)===
+In version control systems like CVS or SVN, files are all either ''committed'' or ''uncommitted''. In git, there is an intermediate location, the '''index''' or ''staging area'''---where we can accumulate the set of patches that will actually get committed when we finally issue a <tt>git commit</tt>. In short, 
+; The index is the ''staging area'' for the next commit.
+There may be other changes present in your working directory, but if you haven't added them to the git index (via <tt> git add</tt> or similar), the will '''not''' be committed when you next type <tt> git commit</tt>. This lets you pick and choose which changes you are going to commit next. 
+
+The most important command for understanding the git index is: 
+ git status
+This command will list files in each of 3 sections: 
+* changes to be committed; i.e. changes in the ''index (staging area)''
+* changed, but not updated; i.e. changes in the ''working directory''
+* untracked files; i.e. files that exist in the working directory, but that git knows nothing about (yet). 
+
+Another extremely useful tool for making sure you are forming good commits is the graphical <tt>gitk</tt> (or <tt>gitx</tt>) utility.
+(If you are using a mac, see [[Installing Git on MacOS]] or install the third party<tt>gitx</tt> app). 
+
+To invoke it, change into any directory in your git repository and do a 
+ gitk --all &
+or (if you decide to use gitx instead):
+ gitx --all &
+This tool will allow you to browse the complete graph of changes, their log messages, and the diffs themselves. In the tutorial part of this section, you'll see that there is a command line hack you can use instead (see the setup for <tt>git graph</tt>). 
+===Moving changes to and from the index===
+Recall that adding a file to the index means that this file will be staged for inclusion in the next <tt>git commit</tt>.
+
+To add an untracked file to the index: 
+ git add ''filename''
+If you have a number of unrelated changes in your working directory, and you wish to include only a subset of these changes in the next commit (or you want to practice good habits),  do a: 
+ git add -patch
+or 
+ git add -p
+This command examines every diff block separately, and lets you decide whether to move it to the staging area. IF you encounter a patch that has several changes wound into a single chunk, the '''s''' command will let you split the chunk into smaller and smaller pieces, until the two patches have been disentangled. 
+
+To do the opposite action of <tt>git add</tt>; ie. examine every diff currently in the index, and selectively ''unstage'' it, do a:
+ git reset --patch 
+or 
+ git reset -p
+One caveat to the above is this: <tt>git reset</tt> requires that git already know about the file in question (it must have been committed at some point in the past). For a newly added file, this '''not''' the case. To remove a ''recently added'' file from the staging area back into the list of ''untracked files'',
+ git rm --cached
+Note that unlike the regular <tt>git rm</tt> command, <tt>git rm  --cached</tt> does '''not''' delete your file itself.
+
+To undo '''all''' changes in the ''index''; i.e. revert the index to the state of the last commit: 
+ git reset HEAD
+In git, ''HEAD'' really means the ''latest commit on the currently active branch''.
+
+===Committing your Code===
+====Reviewing changes====
+By default, <tt>git diff</tt> shows you changes between your working copy of the code and the index. In particular, it does ''not'' show you what is about to be committed. 
+
+If you wish to see the changes between the index and HEAD (i.e. what will be committed when you next do a <tt>git commit</tt>) : 
+ git diff --cached
+One good habit to get into is to review all changes before committing. This is easy to do: 
+ git commit -v
+This command will pop up an editor window with the output of both a <tt>git status</tt> (prefixed by '#' characters) and a <tt>git diff --cached</tt>. Note that the diff output will also be stripped from the commit message (even though it does not appear to be commented out). 
+
+Making consistent use of <tt>git commit -v</tt> both ensures that no extraneous changes make it into a commit, and allows a useful (and complete) commit message to be composed. 
+
+If, after you have committed a change, you discover you have forgotten to add a file, or missed one of the relevant changes, it is simple to amend the commit to include the changes. Simply add the missed changes to the index and do a:
+ git commit --amend -v
+You will be presented with the previous commit message (which you may then edit). <tt>git commit --amend</tt> actually replaces the previous commit with the new one. '''Warning''': do '''not''' use <tt>--amend</tt> if you have already published your changes to another repository. 
+
+====Commit message style====
+The git index allows a developer to organize his or her working directory changes into coherent commits. Commit messages should be detailed and to the point. Though they are technically freeform, it is a good idea to stick to the following style:
+ The line is a capitalized, short (<50 char) summary (used by many function in git)
+ A blank line between the summary and the detailed parts of the message is important, 
+ as it separates the summary line from the rest of the commit content. 
+ Then comes a more detailed explanation of the changes, written in the present 
+ tense (i.e. "fix bug #4") as opposed to past tense (i.e. "fixed bug #4"). 
+ Commit messages should be wrapped at 72 characters per line. 
+ * Bulleted lists are useful for commit messages. If you use them, 
+   subsequent lines should be indented accordingly.
+
+===Tutorial Section===
+If you have '''gitk''' installed, run
+<source lang=bash>
+gitk --all
+</source>
+This gives you a graphical depiction of your repo.
+
+We can simulate the output of a <tt>gitk</tt> at the command line: 
+<source lang=bash>
+git log --graph --oneline --decorate --all
+git log --graph --format='%h - (%cr) %s - %cn' --abbrev-commit --date=relative --all
+git log --graph -C -M --date-order --date=short --decorate --all
+</source>
+Complicated log statements like this are best placed in your <tt>'''$HOME/.gitconfig'''</tt>. 
+<source lang=bash>
+echo '
+ [alias]
+ graph-short = log --graph --oneline --decorate --all
+ graph-long = log --graph -C -M --date-order --date=short --decorate --all
+ graph =  "!git graph-short"
+' >> ~/.gitconfig
+</source>
+Now
+<source lang=bash>
+git graph
+git graph -long
+</source>
+give gitk type output on the command line. Notice the <tt>Head</tt> tag in the <tt>git graph</tt> output. 
+
+Next, create a new file and commit it to the repository. 
+<source lang=bash>
+emacs README
+git add README
+git commit -v
+</source>
+You can omit the <tt>-v</tt> if you are cocky, but it's generally good prectice to review your diffs before committing to make sure you added what you thought you added.
+
+Let's make some unrelated changes in our tree. 
+<source lang=bash>
+echo 'my file' >> helloworld.txt
+echo 'Read me' >> README
+git diff
+</source>
+We don't want to commit these both at the same time. How do we separate the mess of changes into separate commits? 
+<source lang=bash>
+git add -p # Choose one of the patches to Stage. Don't stage the other. 
+git commit -v
+</source>
+will '''only''' commit the patch that you chose to stage.
+Now 
+<source lang=bash>
+git add -p # Stage the remaining patch
+</source>
+What if we didn't actually mean to add those changes? Or you missed a patch in your staging?
+<source lang=bash>
+git reset -p # choose the diffs to unstage
+git add -p  # choose the diffs to add that you missed
+git commit -v
+</source>
+
+Suppose we made a mistake in our commit message. Then
+<source lang=bash>
+git graph # or git log if you don't have git graph set up
+git commit --amend -v # fix the commit message
+git graph
+</source>
+Notice that the commit message has been changed! <tt>amend</tt> is even more powerful than this. We can even modify the last commit (eg. if you forgot to include a file, or missed a diff in your <tt>git add -p</tt>.
+<source lang=bash>
+echo 'new change' >> helloworld.txt #make a new change
+git diff # See the change
+git add -p # Add the change. always use -p!!
+git commit --amend -v # Notice that amend adds the new changes to the last commit.
+git status
+</source>
+
+Next, create a new file
+<source lang=bash>
+touch hello.h
+git add hello.h
+git commit -m "add header" hello.h #-m adds "add header" as the commit message
+git status
+</source>
+Oops. I didn't mean to add a new file. 
+<source lang=bash>
+git rm hello.h
+ls -la hello.h
+</source>
+Notice that the file <tt>hello.h</tt> has been deleted...Sort of...
+<source lang=bash>
+git status
+</source>
+It's not actually deleted until we commit the changes. 
+<source lang=bash>
+git commit -m "bye bye"
+</source>
+
+Let's do it all again, but attempt to change our mind at various stages: 
+<source lang=bash>
+echo "TODO" > INSTALL
+git add INSTALL
+git status
+</source>
+The status message helpfully tells you how to '''undo''' your addition, '''without''' deleting it:
+ Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+Go ahead and try it
+<source lang=bash>
+git reset HEAD INSTALL
+git status
+</source>
+going further...
+<source lang=bash>
+git add HEAD INSTALL
+git status
+git rm INSTALL
+</source>
+git will thoughtfully save you here. 
+
+Now <tt>git rm --cached</tt> preserves the file (it just removes it from your staging area). Since <tt>git rm</tt> actually '''deletes''' the file, and since this file isn't in the repo yet, you would have lost data. 
+<source lang=bash>
+git rm --cached INSTALL
+git status
+ls -la INSTALL #see, it's still here
+</source>
+Commit it. 
+<source lang=bash>
+git add INSTALL
+git commit -m "initial version"
+</source>
+You can delete it now. 
+<source lang=bash>
+git status
+git rm INSTALL
+git status
+</source>
+So far the file has yet to be deleted, it has merely been staged. You can still change your mind. In fact, the status message tells you how. 
+<source lang=bash>
+git reset HEAD INSTALL
+git status
+</source>
+But the file still isn't here. It has been <tt>rm</tt>'d from your working directory. Fortunately, you checked a copy into the git repository so you can get it back. 
+<source lang=bash>
+git checkout INSTALL
+git status
+ls -la INSTALL
+</source>
+Are we done with this example yet? '''Yes!''' Kill and delete it. 
+<source lang=bash>
+git rm INSTALL
+git commit -m "bored now"
+git status
+ls -la INSTALL
+</source>
+
+==Tutorial 3: Branching and Merging==
+In git, a ''branch'' is simply a node in the ''change graph''. Recall, you can examine this graph using the graphical ''gitk'' or ''gitx'' utility: 
+ gitx --all &
+or the command line instructions from Tutorial 2. Your current position is indicated by the HEAD tag in the output. 
+
+If there are branches already created, you can change the branch you are currently working against (change your position in the change graph) by issuing a <tt>git checkout</tt>: 
+ git checkout ''branch''
+
+If you want to selectively discard your edits when changing branches, do a:
+ git checkout -p ''branch''
+This allows you to change to a new branch, while retaining some (or all) of the changes in your working directory. 
+
+It if possible to create a new branch (from the current HEAD) using <tt>git checkout</tt>: 
+ git checkout -b ''newbranch''
+This is equivalent to
+ git branch ''newbranch''
+ git checkout ''newbranch''
+===Merging two branches===
+A merge takes a different branch, and attempts to merge it into the current branch
+ git checkout ''destination_branch''
+ git merge ''branch_to_be_merged_into_destination''
+Sometimes a merge will result in a conflict (where both branches modified the same line). This isn't hard to deal with, and can be handled either manually, or with a specialized tool. By default, merge conflicts show up in your source files like this: 
+<source lang=diff>
+ Here are the lines that are either unchanged from the common
+ ancestor, or cleanly resolved because only on side changed. 
+ <<<<<<< your:sample.txt
+ Conflict resolution is hard;
+ =======
+ Conflict resolution is easy.
+ >>>>>>> their:sample.txt
+ And here is another line that is cleanly resolved or unmodified. 
+</source>
+You can either edit this in your favourite editor to pick the version you want, or try an automated tool like
+ git mergetool
+
+===Tutorial Section===
+Create a new branch
+<source lang=bash>
+git branch mydev
+git graph #or gitx or gitk
+</source>
+Notice this creates the new branch, but doesn't change to it. 
+<source lang=bash>
+emacs README # make a change
+git add -p README
+git commit -m "update README docs"
+git graph
+</source>
+The HEAD and master have advanced with the new commit, and the newly-created branch is just sitting there. Let's change to it and make a change. The command to switch branches is <tt>checkout</tt>. 
+
+''WE ARE GOING TO A MAKE A DELIBERATE MISTAKE HERE''
+
+<source lang=bash>
+emacs helloworld.txt # make another change
+git add -p
+git commit -v
+</source>
+Whoops. Notice that you still forgot to switch to the new branch. See the words: "on branch master" in the commit message. That is why you use <tt>commit -v</tt>! Let's '''cancel'' the commit (quit without saving). You should see the message
+ Aborting commit due to empty commit message.
+
+Now switch to the correct branch and try committing. 
+<source lang=bash>
+git checkout mydev
+git commit -v
+</source>
+Ok. We're on the correct branch now. Do the commit. 
+<source lang=bash>
+git graph # note where HEAD is. Also note, why we called it 'graph'
+gitx
+gitk --all
+</source>
+Creating a branch and changing to it can be done in one step. Let's create another branch starting from the master. 
+<source lang=bash>
+git checkout master
+git graph # HEAD has moved to the master branch
+git checkout -b bugfix_012
+emacs -nw README # make a non-conflicting change
+git add -p
+git commit -v # always checking your commits is a good habit!
+git graph
+</source>
+
+Our next goal is to merge the bugfix and mydev branches back into master. This should be easy, as the changes we made were nonconflicting (i.e. they did not overlap). 
+
+When merging it is important to know where you are: 
+<source lang=bash>
+git branch # the current branch will be highlighted with a *
+git branch -v # gives extra info
+</source>
+
+Merging takes another branch name, and merges it to the '''current''' branch. We will start by merging <tt>mydev</tt> into <tt>bugfix_012</tt> 
+<source lang=bash>
+git merge mydev
+gitx
+git graph
+</source>
+The merge just magically happened and the commits were made. That's a bit weird, but we can live with it, or use <tt>--squash</tt>. 
+
+Let's merge everything back into master. 
+<source lang=bash>
+git checkout master
+git merge bugfix_012
+git graph
+gitx
+</source>
+We can delete the branches and see what happened. 
+<source lang=bash>
+git branch # on master
+git graph
+git branch -d mydev # deletes the mydev branch
+git branch # notice mydev is gone
+git graph # the commits still exist, but they no longer have branch tags
+</source>
+
+Merge conflicts happen when the same line is modified in two different branches. 
+<source lang=bash>
+git checkout master # already here!
+git branch
+git checkout -b conflicting
+emacs README # made a change
+git add -p
+git commit -v
+git graph
+</source>
+Make an incompatible change with the <tt>conflicting</tt> branch: 
+<source lang=bash>
+git checkout master # already here!
+git branch
+git checkout -b conflicting2
+emacs README # made an incompatible change
+git add -p
+git commit -m "conflict 2"
+git graph
+</source>
+Try merging the contents of <tt>conflicting</tt> into <tt>conflictin2</tt>: 
+<source lang=bash>
+git merge conflicting
+</source>
+You can fix it manually: 
+<source lang=bash>
+emacs -nw README # choose what line you want to keep manually
+git commit -v
+</source>
+or use <tt>git mergetool</tt>. 
+<source lang=bash>
+git status # it tells you how to proceed
+git diff # see the 3-way diff
+git add -p README
+git commit -v # fails. We need to just use add
+git add README
+git commit -v # note the commit message is already there
+git graph
+</source>
+
+Clean up our branches, then move to master
+<source lang=bash>
+git branch -d conflicting
+git graph
+git checkout master
+git merge conflicting2
+git branch -d conflicting2
+git graph
+</source>
+
+== Tutorial 4: Multi-user Git ==
+First, some terminology:
+* '''Remote''' branch: A branch living in a different repository entirely
+* '''Remote-tracking''' branch: a copy of the remote branch that lives in your personal repo.
+* '''Local-tracking''' branch: Paired with a ''remote-tracking'' branch, this is the integration branch used for merging changes between the remote branch and your local changes.
+* '''Topic''' or '''Development''' branch: A local, non-tracking branch.
+
+The process of '''cloning''' a repo means creating a pair of ''tracking'' branches (i.e. ''local-tracking'' and ''remote-tracking'') for a given ''remote'' branch.
+
+For this, we will need two repos:
+
+<source lang=bash>
+ mkdir theirs mine
+</source>
+
+Let's create a remote repo (''theirs'') with two branches
+
+<source lang="bash">
+ cd theirs
+ git init
+ echo "their repo" > README.md
+ git add README.md
+ git commit -m "Initial import" README.md # add readme on master branch
+ git checkout -b dev # create a development branch
+ echo "Public Domain" >> LICENSE
+ git add LICENSE
+ git commit -m "initial import" LICENSE
+ git checkout master
+</source>
+
+Verify the branches were created:
+
+<source lang="bash">
+ git branch
+   dev
+ * master
+</source>
+
+And check that everything is checked in:
+
+<source lang=bash>
+ git status
+  On branch master
+  nothing to commit, working directory clean
+</source>
+
+Now let's clone it:
+
+<source lang=bash>
+ cd ../mine
+ git clone ../theirs
+ ls -la
+</source>
+
+Notice git has thoughtfully created the directory, too. Change to it and do a status:
+
+<source lang=bash highlight=3>
+ git status
+  On branch master 
+  Your branch is up-to-date with 'origin/master'.
+  nothing to commit, working directory clean
+</source>
+
+Notice the new output, indicate that this is a local tracking branch. It's paired remote tracking branch has been given the name 
+<tt>origin/master</tt>. Remember, this is a ''local copy'' of the remote repo. Now is a good time to explore the more verbose modes of branch:
+
+<source lang=bash>
+git branch
+  * master
+git branch -v
+  * master 09d4cc7 Initial import
+git branch -vv
+  * master 09d4cc7 [origin/master] Initial import
+git branch -a
+ * master
+   remotes/origin/HEAD -> origin/master
+   remotes/origin/dev
+   remotes/origin/master
+</source>
+
+=== Next===
+* git remote
+* git push
+* git fetch
+; Some stuff that should go earlier
+* skipped git rebase
+* exporting from git for releases
+* explanation of fast-forward in Tutorial 3
+
+==Bonus Topic: Fixing a Git Commit==
+A warning: 
+:: '''Never do a rebase if you have pushed your checkout anywhere, or if anyone has ever pulled from it'''. 
+
+If you want to do something similar without rebase, create a branch at the commit for which you want to fix things. I may add details for that soon. In the meantime, you have been warned.
+
+<source lang=bash>
+ls -la
+total 64
+drwxr-xr-x  11 you  staff   374 16 Nov 10:02 .
+drwxr-xr-x   4 you  staff   136 14 Nov 20:40 ..
+drwxr-xr-x  16 you  staff   544 16 Nov 10:02 .git
+drwxr-xr-x   3 you  staff   102 16 Nov 09:23 .ipynb_checkpoints
+-rw-r--r--   1 you  staff   218 16 Nov 10:02 README
+-rw-r--r--   1 you  staff    96 15 Nov 00:00 README.orig
+-rw-r--r--   1 you  staff    45 14 Nov 23:47 helloworld.txt
+</source>
+
+Say we are in the following situation. We made a commit a while ago with the comment ''make 2 changes. Split later''. We want to travel back in time and do that commit properly; i.e. break it up into 2 parts.
+
+Here's the commit graph
+<source lang='bash'>
+git graph | head
+* 44aec4e (HEAD, master) superfluous commit
+* 480a6d0 make 2 changes. Split later
+* 88f7df3 make this longer
+*   9a79581 Merge branch 'conflicting' into conflicting2
+|\  
+| * 5ed1423 Updated the first line of the README file.
+* | 79a51f4 conflict 2
+|/  
+*   bbe847b (bugfix_012) Merge branch 'mydev' into bugfix_012
+|\  
+</source>
+There are two ways to get at that commit. either using its short name: 480a6d0, or by saying two commits ago: HEAD~~
+Here, for instance, is the difference between that diff and it's previous diff. Notice it is made up of two distinct changes
+<pre>
+480a6d0
+git diff -r 88f7df3 -r 480a6d0 
+diff --git a/README b/README
+index d4d6f80..205f34c 100644
+--- a/README
++++ b/README
+@@ -1,4 +1,4 @@
+-Change first line
++Change first line Again
+ Changing the first line again
+ helloRead me
+ making a non-conflicting change with the other branch
+@@ -14,4 +14,4 @@ fds
+ fds
+ fsd
+ sdf
+-last line
++Change last line Again
+</pre>
+We are basically going to rewind to that point in time, split it into two, and then re-roll everything after.
+
+<source lang=bash>
+git rebase -i HEAD~~
+</source>
+
+This will pop open an emacs window (or vi, depending on your editor variable). Notice it lists the last 2 commits, but in backwards order
+
+<pre>
+pick 480a6d0 make 2 changes. Split later
+pick 44aec4e superfluous commit
+​
+# Rebase 88f7df3..44aec4e onto 88f7df3 (2 command(s))
+#
+# Commands:
+# p, pick = use commit
+# r, reword = use commit, but edit the commit message
+# e, edit = use commit, but stop for amending
+# s, squash = use commit, but meld into previous commit
+# f, fixup = like "squash", but discard this commit's log message
+# x, exec = run command (the rest of the line) using shell
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#
+# Note that empty commits are commented out
+​</pre>
+
+Change the first word pick to edit (or just e) and save
+
+<pre>
+edit 480a6d0 make 2 changes. Split later
+pick 44aec4e superfluous commit
+​
+# Rebase 88f7df3..44aec4e onto 88f7df3 (2 command(s))
+#
+# Commands:
+# p, pick = use commit
+# r, reword = use commit, but edit the commit message
+# e, edit = use commit, but stop for amending
+# s, squash = use commit, but meld into previous commit
+# f, fixup = like "squash", but discard this commit's log message
+# x, exec = run command (the rest of the line) using shell
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#
+# Note that empty commits are commented out
+</pre>
+Now you will be in a mystical magical place. The point in history you want to change:
+<source lang=bash>
+ git rebase -i HEAD~~
+Stopped at 480a6d08e11b26741f4f675a4679eb39f48a5e55... make 2 changes. Split later
+You can amend the commit now, with
+​
+    git commit --amend 
+Once you are satisfied with your changes, run
+​
+    git rebase --continue
+</source>​
+
+<source lang=bash>
+git graph |head 
+* 44aec4e (master) superfluous commit
+* 480a6d0 (HEAD) make 2 changes. Split later
+* 88f7df3 make this longer
+*   9a79581 Merge branch 'conflicting' into conflicting2
+|\  
+| * 5ed1423 Updated the first line of the README file.
+* | 79a51f4 conflict 2
+|/  
+*   bbe847b (bugfix_012) Merge branch 'mydev' into bugfix_012
+|\  
+</source>
+Notice that HEAD has moved
+here's the magic. We are going to check out an old version of code, but not commit it yet. Since we have moved back into time, we can just use the command that means, grab the last version before this one, but don't check anything out; i.e. git reset
+
+<source lang=bash>
+git reset HEAD~
+Unstaged changes after reset:
+M	README
+</source>
+
+<source lang=bash>
+git diff
+diff --git a/README b/README
+index d4d6f80..205f34c 100644
+--- a/README
++++ b/README
+@@ -1,4 +1,4 @@
+-Change first line
++Change first line Again
+ Changing the first line again
+ helloRead me
+ making a non-conflicting change with the other branch
+@@ -14,4 +14,4 @@ fds
+ fds
+ fsd
+ sdf
+-last line
++Change last line Again
+</source>
+Now you can see we are at the point we were when we made the single commit. Let's fix that by using A's recipe
+<source lang=bash>
+git add -p
+</source>
+<pre>
+diff --git a/README b/README
+index d4d6f80..205f34c 100644
+--- a/README
++++ b/README
+@@ -1,4 +1,4 @@
+-Change first line
++Change first line Again
+ Changing the first line again
+ helloRead me
+ making a non-conflicting change with the other branch
+Stage this hunk [y,n,q,a,d,/,j,J,g,e,?]?
+Say y to this change, and n to the next:
+In [ ]:
+
+@@ -14,4 +14,4 @@ fds
+ fds
+ fsd
+ sdf
+-last line
++Change last line Again
+Stage this hunk [y,n,q,a,d,/,K,g,e,?]?
+</pre>
+now do a commit:
+
+<source lang=bash>
+git commit -m "first change. the one I want to do a pull request on"
+
+[detached HEAD 90c3922] first change. the one I want to do a pull request on
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+</source>
+and commit the second part.
+<source lang=bash>
+git add -p # get in the habit
+</souce>
+<source lang=bash>
+git commit -m "the second commit"
+</source>
+<pre>
+[detached HEAD 539a693] the second commit
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+</pre>
+
+and redo everything after that point
+<source lang=bash>
+git rebase --continue
+
+Successfully rebased and updated refs/heads/master.
+</source>
+
+<source lang=bash>
+git graph |head
+​
+* ed7bc94 (HEAD, master) superfluous commit
+* 539a693 the second commit
+* 90c3922 first change. the one I want to do a pull request on
+* 88f7df3 make this longer
+*   9a79581 Merge branch 'conflicting' into conflicting2
+|\  
+| * 5ed1423 Updated the first line of the README file.
+* | 79a51f4 conflict 2
+|/  
+*   bbe847b (bugfix_012) Merge branch 'mydev' into bugfix_012
+</source>
+Now we have successfully rewritten history. Push the result to your personal github, and create the pull request for just the diff you want
+
+==More Resources==
+* [https://longair.net/blog/2009/04/16/git-fetch-and-merge/ Fetching, Merging, and Pulling]
+
