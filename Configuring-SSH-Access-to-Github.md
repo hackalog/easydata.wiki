@@ -5,7 +5,7 @@
 Host github.com
     IdentityFile ~/.ssh/my_file.key
 ```
-## Using different github credentials for differnt repos
+## Using different github credentials for different repos
 
 If you're like me, you have different work and play accounts with github.
 Note, these instructions are **intended for use in MacOS**. If you use Linux or Windows, it will be similar, but
