@@ -39,8 +39,8 @@ git config --global core.editor emacs -nw
 If you use a Mac, you may want to use the system keychain to store things like ssh keys. To check if you have the helper utility installed:
 <source lang="bash">
  git credential-osxkeychain
+ usage: git credential-osxkeychain <get|store|erase>
 </source>
- '''usage: git credential-osxkeychain <get|store|erase>'''
 
 If you don't see the usage line, then download the osxkeychain helper. Google is your friend. 
 
@@ -51,15 +51,15 @@ git config --global credential.helper osxkeychain
 When you are done, your <tt>.gitconfig</tt> should look something like this:
 
  cat ~/.gitconfig 
- '''[user]'''
- ''' 	name = Your Name'''
- ''' 	email = your.name@example.com'''
- '''[credential]'''
- '''	helper = osxkeychain'''
- '''[core]'''
- '''	editor = emacs -nw'''
- '''[color]'''
- '''	ui = auto'''
+ [user]
+  	name = Your Name
+  	email = your.name@example.com
+ [credential]
+ 	helper = osxkeychain
+ [core]
+ 	editor = emacs -nw
+ [color]
+ 	ui = auto
 
 ===First steps===
 Once your setup is configured, creating a git repository is as simple as
@@ -773,16 +773,16 @@ Once you are satisfied with your changes, run
 
 <source lang=bash>
 git graph |head 
-* 44aec4e (master) superfluous commit
-* 480a6d0 (HEAD) make 2 changes. Split later
-* 88f7df3 make this longer
-*   9a79581 Merge branch 'conflicting' into conflicting2
-|\  
-| * 5ed1423 Updated the first line of the README file.
-* | 79a51f4 conflict 2
-|/  
-*   bbe847b (bugfix_012) Merge branch 'mydev' into bugfix_012
-|\  
+  * 44aec4e (master) superfluous commit
+  * 480a6d0 (HEAD) make 2 changes. Split later
+  * 88f7df3 make this longer
+  *   9a79581 Merge branch 'conflicting' into conflicting2
+  |\  
+  | * 5ed1423 Updated the first line of the README file.
+  * | 79a51f4 conflict 2
+  |/  
+  *   bbe847b (bugfix_012) Merge branch 'mydev' into bugfix_012
+  |\  
 </source>
 Notice that HEAD has moved
 here's the magic. We are going to check out an old version of code, but not commit it yet. Since we have moved back into time, we can just use the command that means, grab the last version before this one, but don't check anything out; i.e. git reset
@@ -868,18 +868,18 @@ Successfully rebased and updated refs/heads/master.
 
 <source lang=bash>
 git graph |head
-​
-* ed7bc94 (HEAD, master) superfluous commit
-* 539a693 the second commit
-* 90c3922 first change. the one I want to do a pull request on
-* 88f7df3 make this longer
-*   9a79581 Merge branch 'conflicting' into conflicting2
-|\  
-| * 5ed1423 Updated the first line of the README file.
-* | 79a51f4 conflict 2
-|/  
-*   bbe847b (bugfix_012) Merge branch 'mydev' into bugfix_012
-</source>
+​</source>
+  * ed7bc94 (HEAD, master) superfluous commit
+  * 539a693 the second commit
+  * 90c3922 first change. the one I want to do a pull request on
+  * 88f7df3 make this longer
+  *   9a79581 Merge branch 'conflicting' into conflicting2
+  |\  
+  | * 5ed1423 Updated the first line of the README file.
+  * | 79a51f4 conflict 2
+  |/  
+  *   bbe847b (bugfix_012) Merge branch 'mydev' into bugfix_012
+
 Now we have successfully rewritten history. Push the result to your personal github, and create the pull request for just the diff you want
 
 ==More Resources==
