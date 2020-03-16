@@ -1,4 +1,7 @@
-Here are some common tasks in git/github
+Here are some common tasks in git/github. See also [Configuring SSH Access to Github] and the [Git Tutorial].
+
+[Configuring SSH Access to Github]: https://github.com/hackalog/cookiecutter-easydata/wiki/Configuring-SSH-Access-to-Github
+[Git Tutorial]: https://github.com/hackalog/cookiecutter-easydata/wiki/Git-Tutorial
 
 ### Starting the day. Where was I? What was I doing?
 ```
@@ -31,9 +34,3 @@ git checkout {my_branch}
 git merge master               # merges master->{my_branch}
 git push origin {my_branch}    # Let Github know about the merge
 ```
-
-## (Github) Life Rules
-1. Always work on a branch: `git checkout -b my_branch_name`
-2. Never push to `master`. Always work on a branch and do a pull request.
-3. Seriously, **don't do work on `master`**. 
-4. If you pushed it **anywhere**, don't `git rebase`. In fact, if you're reading this, don't `git rebase`.
