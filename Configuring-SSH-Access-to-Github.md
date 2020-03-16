@@ -5,3 +5,34 @@
 Host github.com
     IdentityFile ~/.ssh/my_file.key
 ```
+## Using different github credentials for differnt repos
+
+If you're like me, you have different work and play accounts with github.
+Note, these instructions are **intended for use in MacOS**. If you use Linux or Windows, it will be similar, but
+different.
+
+Start by checking out the repo. You will probably need to use HTTPS and username/password auth for this part:
+
+    git clone https://github.com/hackalog/repo-name.git
+
+Now change the upstream origin to use SSH authentication:
+    cd repo-name/
+    git remote set-url origin git@github.com:hackalog/repo-name.git
+
+Set the local credentials to match the username you wish to use, and also set
+the correct SSH key file (the one you created above)
+
+    git config user.name "Your Name"
+    git config user.email "youremail@example.com"
+    git config core.sshCommand "ssh -i /Users/$USER/.ssh/id_rsa.github"
+
+Add the credentials to the MacOS key store:
+
+    ssh-add -K /Users/$USER/.ssh/id_rsa.github
+
+Test that SSH how identifies the correct user account (without a password)
+
+    ssh -i /Users/$USER/.ssh/id_rsa.github git@github.com
+
+And finally, check that it all works:
+    git fetch origin
