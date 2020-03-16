@@ -16,6 +16,7 @@ Start by checking out the repo. You will probably need to use HTTPS and username
     git clone https://github.com/hackalog/repo-name.git
 
 Now change the upstream origin to use SSH authentication:
+
     cd repo-name/
     git remote set-url origin git@github.com:hackalog/repo-name.git
 
