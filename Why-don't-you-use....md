@@ -27,3 +27,7 @@ We like the .toml format. We may give it a try soon.
 ## DAG Managers
 ### [DVC](https://github.com/iterative/dvc)
 DAG Version Control. Essentially a git-for-datasets, plus the plumbing to create DAGS for data refinement or model generation. We are looking at this one.
+
+## Dataset Discovery
+### [Intake](https://anaconda.org/intake)
+Yep. Looking at it. Would love a `DataSet.from_intake()` constructor.
