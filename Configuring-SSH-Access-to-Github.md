@@ -37,3 +37,7 @@ Test that SSH how identifies the correct user account (without a password)
 
 And finally, check that it all works:
     git fetch origin
+
+If it fails, your old identity may still be cached. do a:
+    ssh-add -D
+    ssh-add -K /Users/$USER/.ssh/id_rsa.github
