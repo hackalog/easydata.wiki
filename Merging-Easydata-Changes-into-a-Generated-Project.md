@@ -35,7 +35,7 @@ Merge the easydata changes into the `easydata` branch:
 ```
 git checkout easydata  # or git workdir ...
 cd .. && cookiecutter --config-file project_dir/.cookiecutter-easydata.yml cookiecutter-easydata -f --no-input
-git add -A .
+git add -A .  # This is a little.. YOLO. Really you should inspect the changes manually, delete unneeded files
 git commit -m "update from cookiecutter-easydata"
 ```
 
