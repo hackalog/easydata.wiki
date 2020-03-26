@@ -1,4 +1,4 @@
-* Create a new keypair in `~/.ssh/config`
+* Create a new keypair in `~/.ssh/config` ([instructions](https://help.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent))
 
 * Add this to your `~/.ssh/config`
 ```
