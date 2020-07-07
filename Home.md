@@ -6,7 +6,7 @@ EasyData is a template and workflow intended to make reproducible data science e
 * New to git? Here's our [[Git Tutorial]]
 
 ## Reproducible Data Science
-* We're keeping a list of [[Reproducibility Bugs]] (really, classes of bugs)
+* We're classifying classes of [[Reproducibility Bugs]] as we encounter them.
 * There are a lot of tools out there. Before you ask, read [[Why don't you use X instead?]]
 
 ## For EasyData Developers
