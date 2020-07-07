@@ -5,4 +5,9 @@ EasyData is a template and workflow intended to make reproducible data science e
 * If you're new to using git in teams, I recommend you follow our [[Github Workflow Cheat Sheet]].
 * New to git? Here's our [[Git Tutorial]]
 
+## Reproducible Data Science
+* We're keeping a list of [[Reproducibility Bugs]] (really, classes of bugs)
+* There are a lot of tools out there. Before you ask, read [[Why don't you use X instead?]]
 
+## For EasyData Developers
+* Ever wanted to update the easydata template in an existing project? Use this workflow: [[Merging Easydata Changes into a Generated Project]]
