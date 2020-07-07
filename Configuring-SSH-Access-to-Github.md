@@ -36,9 +36,13 @@ Test that SSH how identifies the correct user account (without a password)
     ssh -i /Users/$USER/.ssh/id_rsa.github git@github.com
 
 And finally, check that it all works:
+
     git fetch origin
 
-If it fails, your old identity may still be cached. do a:
+## Troubleshooting: Take off and nuke it from orbit
+If you can't convince MacOS to use the right identity, your old identity is probably still cached. 
+Take some advice from [Aliens](https://mygeekwisdom.com/2014/09/27/i-say-we-take-off-and-nuke-the-entire-site-from-orbit-its-the-only-way-to-be-sure/) and do a:
 
     ssh-add -D
     ssh-add -K /Users/$USER/.ssh/id_rsa.github
+
