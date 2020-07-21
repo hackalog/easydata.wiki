@@ -1,11 +1,11 @@
-* Create a new keypair in `~/.ssh/config` [following these instructions](https://help.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+1. Create a new keypair in `~/.ssh/config` [following these instructions](https://help.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
-* Add this to your `~/.ssh/config`
-```
-Host github.com
-    IdentityFile ~/.ssh/my_file.key
-```
-* [Add your SSH key to your GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account)
+1. Add this to your `~/.ssh/config`
+   ```
+   Host github.com
+       IdentityFile ~/.ssh/my_file.key
+   ```
+1. [Add your SSH key to your GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account)
 
 ## Using different github credentials for different repos
 
