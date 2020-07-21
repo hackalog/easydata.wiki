@@ -5,6 +5,8 @@
 Host github.com
     IdentityFile ~/.ssh/my_file.key
 ```
+* [Add your SSH key to your GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account)
+
 ## Using different github credentials for different repos
 
 If you're like me, you have different work and play accounts with github.
