@@ -15,4 +15,4 @@ Then push this new branch-head to your origin repository, ignoring the fact that
 ```
 git push origin +master
 ```
-
+ref: https://stackoverflow.com/questions/8134960/how-to-revert-master-branch-to-upstream
