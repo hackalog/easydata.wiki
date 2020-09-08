@@ -1,6 +1,6 @@
 Here are some common tasks in git/github. See also [Configuring SSH Access to Github] and the [Git Tutorial].
 
-As of October 1, 2020, you'll want to get in the habit of typing `main` everywhere you see `master`, below
+This cheat sheet assumes you call your primary branch **master**. As of October 1, 2020, you'll want to get in the habit of typing **main** everywhere you see **master** below, as it will be the new github default.
 
 [Configuring SSH Access to Github]: https://github.com/hackalog/cookiecutter-easydata/wiki/Configuring-SSH-Access-to-Github
 [Git Tutorial]: https://github.com/hackalog/cookiecutter-easydata/wiki/Git-Tutorial
