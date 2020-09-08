@@ -41,7 +41,7 @@ git commit -m "update from cookiecutter-easydata"
 
 Finally,  merge the changes into your working branch
 ```
-git checkout master
+git checkout main
 git merge easydata
 ```
 
