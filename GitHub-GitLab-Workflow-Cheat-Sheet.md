@@ -1,4 +1,4 @@
-Here are some common tasks in git/github. See also [Configuring SSH Access to Github] and the [Git Tutorial].
+Here are some common tasks in git/github/gitlab. See also [Configuring SSH Access to Github] and the [Git Tutorial].
 
 **Note:** This cheat sheet assumes you call your primary branch **main**. As of October 1, 2020, this will be the default for new github prjects. For older repos, replace **master** wherever you see "main" below.
 
@@ -6,7 +6,7 @@ Here are some common tasks in git/github. See also [Configuring SSH Access to Gi
 [Git Tutorial]: https://github.com/hackalog/cookiecutter-easydata/wiki/Git-Tutorial
 
 
-Wondering how to use git/GitHub effectively with easydata?
+Wondering how to use git/GitHub/GitLab effectively with easydata?
 
 Here's our suggestion for a reliable git workflow.
 ## Create a standard setup
