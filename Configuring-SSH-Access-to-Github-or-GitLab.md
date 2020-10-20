@@ -5,11 +5,11 @@
    Host github.com
        IdentityFile ~/.ssh/my_file.key
    ```
-1. [Add your SSH key to your GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account)
+1. [Add your SSH key to your GitHub account](https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account) or [Add your SSH key to your GitLab account](https://docs.gitlab.com/ee/ssh/)
 
-## Using different github credentials for different repos
+## Using different credentials for different repos
 
-If you're like me, you have different work and play accounts with github.
+If you're like me, you have different work and play accounts with github. (If using gitlab, replace `github.com` with `gitlab.com` in the instructions below).
 Note, these instructions are **intended for use in MacOS**. If you use Linux or Windows, it will be similar, but
 different.
 
