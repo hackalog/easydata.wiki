@@ -1,0 +1,1 @@
+Moved to [Github (Gitlab) Workflow Cheat Sheet](https://github.com/hackalog/cookiecutter-easydata/wiki/GitHub-(GitLab)-Workflow-Cheat-Sheet)
