@@ -1,0 +1,1 @@
+Moved to "[Configuring SSH Access to Github or Gitlab](https://github.com/hackalog/cookiecutter-easydata/wiki/Configuring-SSH-Access-to-Github-or-GitLab)."
