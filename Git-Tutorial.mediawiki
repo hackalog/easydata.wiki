@@ -172,7 +172,7 @@ In the ''bad old days'' we would either:
 Git has a number of features that help us deal with this problem, turning an unintelligible mass of changes into a series of nicely crafted, well documented patches. The key to successfully wrangling your source tree into a series of finely crafted commits is the ''git index''. Before we get to trying it out, let's go over some of the ideas. 
 
 ===The Git Index (or Staging Area)===
-In version control systems like CVS or SVN, files are all either ''committed'' or ''uncommitted''. In git, there is an intermediate location, the '''index''' or ''staging area'''---where we can accumulate the set of patches that will actually get committed when we finally issue a <tt>git commit</tt>. In short, 
+In version control systems like CVS or SVN, files are all either ''committed'' or ''uncommitted''. In git, there is an intermediate location, the '''index''' or '''staging area''' --- where we can accumulate the set of patches that will actually get committed when we finally issue a <tt>git commit</tt>. In short, 
 ; The index is the ''staging area'' for the next commit.
 There may be other changes present in your working directory, but if you haven't added them to the git index (via <tt> git add</tt> or similar), the will '''not''' be committed when you next type <tt> git commit</tt>. This lets you pick and choose which changes you are going to commit next. 
 
