@@ -9,9 +9,9 @@ It also outlines known problems with the tools we currently use.
 ## Virtual Environments
 
 ### Conda
-We do, most of the time. There are a few headaches. First, the `conda` binary is no longer added to the path when Anaconda is installed. Instead, some shell magic is used to invoke conda. This doesn't work in a Makefile, so we have to ask the user for the path to their conda binary (which there's no reason they should have to know).
+We do, most of the time. There are a few headaches. First, in many versions, the `conda` binary is no longer added to the path when Anaconda is installed. Instead, some shell magic is used to invoke conda. This doesn't work in a Makefile, so we have to ask the user for the path to their conda binary (which there's no reason they should have to know).
 
-Also, we rely extensively on conda-env, and Anaconda is threatening to replace this with an entirely new mechanism.
+Also, we rely extensively on conda-env, and we've heard rumblings that there are plansto replace this with an entirely new mechanism.
 
 Next, the lock files we generate from conda-env's `environment.yml` files are not platform independent, so we can't claim reproducibility across platforms. "One nightmare at a time" is our only response at the moment.
 
@@ -21,13 +21,37 @@ We tried. We really did. In the end, while it had some nice features (notably `p
 And for the record, no, it [isn't python's recommended packaging tool](https://np.reddit.com/r/Python/comments/8jd6aq/why_is_pipenv_the_recommended_packaging_tool_by/). We got bit by that claim, too.
 
 ### [Poetry](https://github.com/python-poetry/poetry)
-We like the .toml format. We may give it a try soon.
+We like the .toml format.
 
 
 ## DAG Managers
-### [DVC](https://github.com/iterative/dvc)
-DAG Version Control. Essentially a git-for-datasets, plus the plumbing to create DAGS for data refinement or model generation. We are looking at this one.
+### DVC (Data Version Control)
+* Code: https://github.com/iterative/dvc
+* Site: https://dvc.org/
+
+Lets you store and share data artifacts and models (via a git repo and git-LFS)
+DAG Version Control. Essentially a git-for-datasets, plus the plumbing to create DAGS for data refinement or model generation.
+
+DVC uses Makefiles to describe how one data/model artifact was built from other data and code.
+
+The DAG piece of DVC is morally equivalent to our transformer graph.
+
 
 ## Dataset Discovery
-### [Intake](https://anaconda.org/intake)
-Yep. Looking at it. Would love a `DataSet.from_intake()` constructor.
+### Intake
+* site: https://anaconda.org/intake
+* code: https://github.com/intake/intake
+
+Intake is a swiss army knife for loading data from a variety of raw formats (see the current list of known plugins), and formatting them for various container data types (e.g. Pandas dataframes, Python lists, NumPy arrays)
+
+It is also a catalog solution, allowing for datasets to be described via metadata, and explored via shared catalog information (using the Intake server)
+
+We'd love a `DataSet.from_intake()` constructor.
+
+### Quilt Data
+* site: https://quiltdata.com
+* code: https://github.com/quiltdata/quilt
+
+Data catalog and wrapper around AWS to make it easy to host, share, discover, preview, and version datasets.
+
+It would be nice to have a `Dataset.from_quilt()` constructor.
