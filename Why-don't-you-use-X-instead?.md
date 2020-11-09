@@ -55,3 +55,12 @@ We'd love a `DataSet.from_intake()` constructor.
 Data catalog and wrapper around AWS to make it easy to host, share, discover, preview, and version datasets.
 
 It would be nice to have a `Dataset.from_quilt()` constructor.
+
+## Containers and Compute Infrastructure
+### JupyterHub
+* site: https://jupyter.org/hub
+* code: https://github.com/jupyterhub/jupyterhub
+
+We love JupyterHub. We use it all the time. In fact, a number of minor improvements were made in Easydata 1.5 to make it work better with JupyterHubs.
+
+Our longer-term goals are to integrate easydata-derived git repos with a JupyterHub via <abbr title="Continuous Deployment">CD</abbr>. Stay Tuned
