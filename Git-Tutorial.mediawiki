@@ -197,7 +197,7 @@ Recall that adding a file to the index means that this file will be staged for i
 To add an untracked file to the index: 
  git add ''filename''
 If you have a number of unrelated changes in your working directory, and you wish to include only a subset of these changes in the next commit (or you want to practice good habits),  do a: 
- git add -patch
+ git add --patch
 or 
  git add -p
 This command examines every diff block separately, and lets you decide whether to move it to the staging area. IF you encounter a patch that has several changes wound into a single chunk, the '''s''' command will let you split the chunk into smaller and smaller pieces, until the two patches have been disentangled. 
