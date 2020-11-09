@@ -9,7 +9,7 @@ It also outlines known problems with the tools we currently use.
 ## Virtual Environments
 
 ### Conda
-We do, most of the time. And we use Conda by default for package management in easydata. There are a few headaches. First, in many versions, the `conda` binary is no longer added to the path when Anaconda is installed. Instead, some shell magic is used to invoke conda. This doesn't work in a Makefile, so we have to ask the user for the path to their conda binary (which there's no reason they should have to know).
+We do, most of the time. And we use Conda by default for package management in Easydata. There are a few headaches. First, in many versions, the `conda` binary is no longer added to the path when Anaconda is installed. Instead, some shell magic is used to invoke conda. This doesn't work in a Makefile, so we have to ask the user for the path to their conda binary (which there's no reason they should have to know).
 
 Also, we rely extensively on conda-env, and we've heard rumblings that there are plansto replace this with an entirely new mechanism.
 
@@ -46,7 +46,7 @@ Intake is a swiss army knife for loading data from a variety of raw formats (see
 
 It is also a catalog solution, allowing for datasets to be described via metadata, and explored via shared catalog information (using the Intake server)
 
-We'd love a `DataSet.from_intake()` constructor.
+We'd love a `Dataset.from_intake()` constructor.
 
 ### Quilt Data
 * site: https://quiltdata.com
