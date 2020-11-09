@@ -1,4 +1,4 @@
-"Why don't you use the X package instead?"
+"I notice you've implemented _a feature_. Why don't you use the _X_ package instead?"
 
 This is a question that gets asked of us all the time. Most of the time, we the answer is simple: we haven't had a chance to give it a thorough test yet.
 
