@@ -2,7 +2,7 @@
 
 This is a question that gets asked of us all the time. Most of the time, we the answer is simple: we haven't had a chance to give it a thorough test yet.
 
-This page collects tools that have been suggested for inclusion in easydata. 
+This page collects tools that have been suggested for inclusion in (or as alternatives to) Easydata. 
 
 It also outlines known problems with the tools we currently use.
 
