@@ -63,4 +63,9 @@ It would be nice to have a `Dataset.from_quilt()` constructor.
 
 We love JupyterHub. We use it all the time. In fact, a number of minor improvements were made in Easydata 1.5 to make it work better with JupyterHubs.
 
-Our longer-term goals are to integrate easydata-derived git repos with a JupyterHub via <abbr title="Continuous Deployment">CD</abbr>. Stay Tuned
+Our longer-term goals are to integrate Easydata-derived git repos with a JupyterHub via <abbr title="Continuous Deployment">CD</abbr>. Stay Tuned
+
+### Databricks
+We don't currently make use of Databricks. 
+ 
+That said, we'd expect Easydata could be integrated [with Databricks via CD](https://docs.databricks.com/dev-tools/ci-cd/ci-cd-jenkins.html).
