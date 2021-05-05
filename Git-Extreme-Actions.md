@@ -18,3 +18,8 @@ Then push this new branch-head to your origin repository, ignoring the fact that
 git push origin +main
 ```
 ref: https://stackoverflow.com/questions/8134960/how-to-revert-master-branch-to-upstream
+If something really screwy is going on, you can try (effectively) blowing away main and resetting it to origin/main
+```
+git checkout -B main origin/main
+```
+ref: https://superuser.com/questions/273172/how-do-i-reset-master-to-origin-master/273199
