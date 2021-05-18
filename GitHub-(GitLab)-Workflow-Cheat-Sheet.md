@@ -14,10 +14,20 @@ Here's our suggestion for a reliable git workflow.
 First, we strongly recommend work from your own fork. Instructions for doing this are included in the [README](https://github.com/hackalog/cookiecutter-easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/README.md) that shipped with your easydata-based repo.
 
 ### Swimming Upstream
-Next, you should configure your git remotes so that `origin` refers to your personal github fork, and `upstream` refers to the source repo. Again, the [README](https://github.com/hackalog/cookiecutter-easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/README.md) tells you how. 
+Next, you should configure your git remotes so that `origin` refers to your personal github fork, and `upstream` refers to the source repo. Again, the [README](https://github.com/hackalog/cookiecutter-easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/README.md) tells you how.
 
 ### Can't see the forest for the branches
 To make life easiest, use your `main` branch **only** for tracking changes in the upstream repo, and do all your development work **in branches**. This combination makes it much easier not only to stay up to date with changes the project repo, but also makes it easier to submit Pull Requests (PRs) against the upstream project repo should you want to contribute.
+
+Here's a tip for keeping your branches a little cleaner.
+
+The workflow below includes explicit "--prune" options, which deletes local copies of branches if they have been deleted by either your `origin` or `upstream` remote repositories. If you prefer prune deleted branches automatically for a particular repo, configure git like this:
+```bash
+git config remote.upstream.prune true
+git config remote.origin.prune true
+```
+Add a `--global` flag to that command to enable this behavior for all your repos. As always, [StackOverflow](https://stackoverflow.com/questions/18308535/automatic-prune-with-git-fetch-or-pull) has some more to say on the subject.
+
 
 ## Our reliable git workflow
 
