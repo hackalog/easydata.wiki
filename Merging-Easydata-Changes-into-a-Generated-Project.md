@@ -34,10 +34,11 @@ git branch easydata `git rev-list --max-parents=0 HEAD`
 Merge the easydata changes into the `easydata` branch:
 ```
 git checkout easydata  # or git workdir ...
-cd .. && cookiecutter --config-file project_dir/.cookiecutter-easydata.yml cookiecutter-easydata -f --no-input
+cd .. && cookiecutter --config-file project_dir/.easydata.yml cookiecutter-easydata -f --no-input
 git add -A .  # This is a little.. YOLO. Really you should inspect the changes manually, delete unneeded files
 git commit -m "update from cookiecutter-easydata"
 ```
+(Note: the config file was previously `project_dir/.cookiecutter-easydata.yml`)
 
 Finally,  merge the changes into your working branch
 ```
