@@ -30,15 +30,14 @@ If no output is given from the above , we will need to create this branch. To do
 git branch easydata `git rev-list --max-parents=0 HEAD`
 ```
 
-## Merging `cookiecutter-easydata` updates into an active project
+## Merging `easydata` updates into an active project
 Merge the easydata changes into the `easydata` branch:
 ```
 git checkout easydata  # or git workdir ...
-cd .. && cookiecutter --config-file project_dir/.easydata.yml cookiecutter-easydata -f --no-input
-git add -A .  # This is a little.. YOLO. Really you should inspect the changes manually, delete unneeded files
-git commit -m "update from cookiecutter-easydata"
+cd .. && cookiecutter --config-file project_dir/.easydata.yml easydata -f --no-input
+git add -p ...  # Check what's changed and add the changes. Note: deletions must be done manually using 'git rm'
+git commit -m "update from easydata project"
 ```
-(Note: the config file was previously `project_dir/.cookiecutter-easydata.yml`)
 
 Finally,  merge the changes into your working branch
 ```
