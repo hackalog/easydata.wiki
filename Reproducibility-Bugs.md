@@ -33,3 +33,4 @@ Every time we encounter a reproducibility related bug/issue (in our attempts to 
 ## Data
 * (NO-DATA-HASH) No data versioning/hash. No way to tell if the data changed since it was originally accessed.
 * (DISORDERED-DATA) No fixed ordering in dataset generation: same contents, different order (so different hash/behavior)
+* (VERSION-DEPENDENT-HASH) Different versions of a container format (library) produce different hashes over identical raw data
