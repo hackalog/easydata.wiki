@@ -1,5 +1,5 @@
 # In brief
-We need environments to be shareable, reproducible and upgradeable for at least a 2 month window (ideally 6-12 months). This is deceptively non-trivial. 
+We need environments to be shareable, reproducible and upgradeable for at least a 2 month window (ideally 6-12 months). We're thinking about this mainly from an [easydata-workshop](https://github.com/acwooding/easydata-workshop/) perspective, but the problems we want to solve also crop up when trying to get a team working with a shared conda environment. This is deceptively non-trivial. 
 ***
 
 # Problems/ what we want
