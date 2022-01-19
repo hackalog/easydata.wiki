@@ -1,3 +1,7 @@
+1. If you don't have one already, create a `.ssh` directory in your home directory:
+   ```
+    mkdir ~/.ssh
+   ```
 1. Create a new keypair in `~/.ssh/config` [following these instructions](https://help.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
 1. Add this to your `~/.ssh/config`
