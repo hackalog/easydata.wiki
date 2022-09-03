@@ -21,7 +21,6 @@ Run `cookiecutter repo-location` with the repo on the branch to be tested, input
     conda activate test-env
     #touch environment.yml
     make update_environment
-    conda activate test-env
 
 #### Run tests
 
@@ -33,4 +32,7 @@ Run `cookiecutter repo-location` with the repo on the branch to be tested, input
     cd docs
     purest -v test_docs.py
 
+#### Check other make commands
+
+    make delete_environment
 
