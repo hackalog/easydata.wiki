@@ -37,3 +37,25 @@ Run `cookiecutter repo-location` with the repo on the branch to be tested, input
     conda deactivate
     make delete_environment
 
+
+## Issues that you may encounter
+
+### CircleCI
+
+```
+Using SSH Config Dir '/home/circleci/.ssh'
+git version 2.17.1
+Cloning git repository
+Cloning into '.'...
+Warning: Permanently added the ECDSA host key for IP address 'XXX to the list of known hosts.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+exit status 128
+CircleCI received exit code 128`
+```
+
+Fix: there is an `SSH key` under project settings for each project. Reset it. 
