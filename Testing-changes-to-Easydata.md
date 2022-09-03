@@ -34,5 +34,6 @@ Run `cookiecutter repo-location` with the repo on the branch to be tested, input
 
 #### Check other make commands
 
+    conda deactivate
     make delete_environment
 
