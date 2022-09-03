@@ -16,12 +16,12 @@ Run `cookiecutter repo-location` with the repo on the branch to be tested, input
 
 #### Create the environment
 
- cd test-env
-  make create_environment
-  conda activate test-env
-  touch environment.yml
-  make update_environment
-  conda activate test-env
+    cd test-env
+    make create_environment
+    conda activate test-env
+    touch environment.yml
+    make update_environment
+    conda activate test-env
 
 #### Run tests
 
