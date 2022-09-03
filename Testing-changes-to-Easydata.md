@@ -10,8 +10,28 @@ Currently fails one of the tests because our directory structure is different. T
 ### Testing everything else
 
 #### Build an easydata project
+Let's call the project `test-env`
 
-* locally: `cookiecutter repo-location` with the repo on the branch to be tested
+* locally: `cookiecutter repo-location` with the repo on the branch to be tested, input `test-env` as the project and repo name.
 * in ci: See `.circleci/config.yml` and the setup section
+
+#### Create the environment
+
+            cd test-env
+            make create_environment
+            conda activate test-env
+            touch environment.yml
+            make update_environment
+            conda activate test-env
+
+#### Run tests
+
+    python src/tests/make_test_datasets.py
+    make test
+
+#### Test documentation notebooks
+
+    cd docs
+    purest -v test_docs.py
 
 
