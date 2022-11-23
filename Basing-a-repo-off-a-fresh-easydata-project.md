@@ -8,6 +8,7 @@ git init
 git add .
 git commit -m "initial import"
 git branch easydata   # tag for future easydata upgrades```
+
 * Create a corresponding GitHub repo
 * Move the existing project files into this new repo
 * Check it in and push to GitHub
