@@ -6,7 +6,7 @@ Let's say that you want to use EasyData to manage your environments reproducibly
 1. [Create your repo (also called a project) based on an EasyData project template](#create-your-easydata-repo)
    * Create a project using an EasyData cookiecutter template
    * Initialize the project as a git repo
-2. [Explore the default settings](#explore-the-default-settings)
+2. [Create and explore the default environment](#create-and-explore-the-default-environment)
    * Create and explore the default project conda environment
    * Explore the default paths
 3. [Customize your conda environment](#customize-your-conda-environment)
@@ -23,12 +23,16 @@ This is a setup step that you only need to do once. After this is done, you shou
 
 1. [Install anaconda](https://www.anaconda.com/products/distribution): if you don't already have anaconda or miniconda, you'll need to install it following the instructions for your platform (MacOS/Windows/Linux)
 2. Open a terminal window
-3. Install the remaining requirements:
+3. Configure your anaconda setup
+   * Set your channel priority to strict: `conda config --set channel_priority strict`
+   * On a **JupyterHub** instance you will need to store your conda environment in your **home directory** so that the environments will persist across JupyterHub sessions: `conda config --prepend envs_dirs ~/.conda/envs   # Store environments in local dir for JupyterHub`
+4. Install the remaining requirements:
 ```bash
 conda create -n easydata python=3 cookiecutter make
 conda activate easydata
 pip install ruamel.yaml
 ```
+
 
 We've created a conda environment that we'll use to create EasyData projects `easydata` to house the other requirements. Once this environment exists as created above, we won't need to create it again.
 
@@ -58,13 +62,14 @@ git branch easydata   # tag for future easydata upgrades
 ```
 3. Tag this branch for future EasyData updates
 
-# 3. Explore the default settings
+# 3. Create and explore the default environment
 The EasyData template project `<my-repo-name>` is populated with recommended default settings. Defaults that we've developed over time that work as a nice base for most folks who are creating a data science related project. It's a great place to start, and until you're familiar with how and why these defaults work in most cases, we don't recommend messing with them.
 
-## Explore the default project conda environment
+## Create and explore the default project conda environment
 First off, the EasyData template comes with everything that you need to create a conda environment with the same name as your project base directory. That is, a conda environment with the name `<my-repo-name>`. To create this environment:
 
 1. Navigate into the project repo: e.g. `cd <my-repo-name>`
+1. Check that the conda binary is specified correctly: check that the output of `which conda` matches the line of `CONDA_EXE` in `Makefile.include`. If not, update the `Makefile.include` file accordingly.
 1. Create the environment: `make create_environment`
 1. Activate the environment: `conda activate <my-repo-name>`
 
