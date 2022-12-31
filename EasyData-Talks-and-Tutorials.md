@@ -12,5 +12,12 @@ In desperation, we started scripting our conda environment creation. Since we we
 Over time, we tweaked these Makefile targets to work around some long-standing limitations of our conda setups. We added lockfiles, and self-documenting targets. We found reliable ways to mix pip and conda (in the odd cases where it was needed), and started making heavy use of editable python modules in our workflow. It worked out better than we ever imagined. Our work became reproducible, portable, and better documented.
 
 In this talk, I walk you through the challenges of creating a reproducible, maintainable data science environment using little more than conda, environment.yml, Makefiles, and git, in hopes that you too will be able to make your conda environments more managable.
+#### Repo
+[https://github.com/hackalog/make_better_defaults](https://github.com/hackalog/make_better_defaults)
+## Tutorials
 
-### 
+### [Love Your (Data Scientist) Neighbour - Amy Wooding | PyData Global 2021](https://youtu.be/KrIRTPvzLHM?t=45)
+#### Summary
+Tired of wasting your time and energy re-doing work that you’ve done before? Want to reduce the hidden costs that come with collaboration? In this hands-on tutorial, we’ll uncover the overlooked parts of making your data science workflow reproducible. You’ll learn about gotchas, reproducibility bugs, and better defaults along the way.
+#### Repo
+[https://github.com/acwooding/easydata-tutorial](https://github.com/acwooding/easydata-tutorial)
