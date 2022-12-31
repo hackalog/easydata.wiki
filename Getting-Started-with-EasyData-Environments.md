@@ -82,7 +82,103 @@ We like to think of these two files are representing two different perspectives:
 * **`environment.<your-architecture>.lock.yml`**: The packages that you **need** (to run what you want)
 
 ## Explore the default paths
-There is another part of your compute environment that is created by default: the project paths structure. 
+As hardcoded paths are a notorious source of reproducibility issues, EasyData attempts to help avoid path-related issues by introducing a mechanism to handle paths. These paths are part of the local configuration that point to the location of directories in this project through code. By default, these depend on the out-of-the-box project organization that is described at the bottom of the README file in the project.
+
+The goal of the `paths` mechanism is to help ensure that **hardcoded path data is never checked-in** to the git repository.
+
+The default paths are all relative to the `catalog_path`, the exact location of the local config file `catalog/config.ini` (don't move this file!)
+
+```
+[Paths]
+cache_path = ${data_path}/interim/cache
+data_path = ${project_path}/data
+figures_path = ${output_path}/figures
+interim_data_path = ${data_path}/interim
+notebook_path = ${project_path}/notebooks
+output_path = ${project_path}/reports
+processed_data_path = ${data_path}/processed
+project_path = ${catalog_path}/..
+raw_data_path = ${data_path}/raw
+template_path = ${project_path}/reference/templates
+abfs_cache = ${interim_data_path}/abfs_cache
+```
+
+Note that, for chicken-and-egg reasons, `catalog_path` (the location of the `config.ini` file used to specify the paths) is **not specified** in this file. It is set upon module instantiation (when ` {{ cookiecutter.module_name }}` is imported) and is write-protected:
+
+### Accessing `paths` from Python
+
+You can access any of the default paths in python code once `paths` has been imported via the name of the path. For example, to access the `data_path`, 
+```python
+from {{ cookiecutter.module_name }} import paths
+
+paths['data_path']
+```
+where `{{ cookiecutter.module_name }}` is the module name specified when answering the project prompts. If you've forgotten the module name, look it up in `.easydata.yml`. Typically `{{ cookiecutter.module_name }}` is set to `src`. 
+
+**Exercise**: Check that the `paths` mechanism resolves to the correct paths as laid out in the default project.
+
+Notice that paths are automatically resolved to absolute filenames (in [pathlib] format) when accessed.
+
 
 # 4. Customize your conda environment
 # 5. Customize your local settings
+
+
+
+
+### Modifying paths
+
+Recall that one of the Easydata design goals is to ensure that hardcoded paths should not be checked into your git repository. To this end, paths should **never be set from within notebooks or source code that is checked-in** to git. If you wish to modify a path on your local system, edit `config.ini` directly, or use python from the command line, as shown show below:
+
+```bash
+>>> python -c "import  {{ cookiecutter.module_name }};  {{ cookiecutter.module_name }}.paths['project_path'] = /alternate/bigdata/path"
+```
+
+When accessed from Python, you'll immediately see the paths have all changed:
+
+```python
+>>> for name, location in paths.items():
+>>>     print(f"{name}: {location}")
+data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data
+raw_data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data/raw
+interim_data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data/interim
+processed_data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data/processed
+project_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}
+```
+as has `config.ini`:
+
+```bash
+>>> cat catalog/config.ini
+[Paths]
+data_path = ${project_path}/data
+raw_data_path = ${data_path}/raw
+interim_data_path = ${data_path}/interim
+processed_data_path = ${data_path}/processed
+project_path:/alternate/bigdata/path
+```
+
+### Accessing the unresolved paths from Python
+
+If you ever need to see the raw (non-resolved) versions of the paths from within Python, use `paths.data`:
+
+```python
+>>> for name, location in paths.data.items():
+>>>     print(f"{name}: {location}")
+data_path:${project_path}/data
+raw_data_path:${data_path}/raw
+interim_data_path:${data_path}/interim
+processed_data_path:${data_path}/processed
+project_path:/alternate/bigdata/path
+```
+
+### For more information
+```python
+>>> from  {{ cookiecutter.module_name }} import paths
+>>> help(paths)
+```
+
+
+
+One of the features we love about originally basing Easydata off of cookiecutter-datascience is the thoughtful project organization structure and description that it includes as part of the template [README](https://github.com/hackalog/easydata) file. We love that. And while we've made our own tweaks, we haven't strayed far from the original. 
+
+YOUR NEXT TASK for this stage of the quest: explore the "Project Organization" section of the (mostly) default Easydata [README.md](https://github.com/acwooding/easydata-tutorial/blob/0a810e6c622b26d6453e4ee1bded5be6d1e7b1d9/README.md) for this repo. If you look closely, you'll find the next stop on your Quest for Reproducibility.
