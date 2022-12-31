@@ -23,7 +23,7 @@ This is a setup step that you only need to do once. After this is done, you shou
 
 1. [Install anaconda](https://www.anaconda.com/products/distribution): if you don't already have anaconda or miniconda, you'll need to install it following the instructions for your platform (MacOS/Windows/Linux)
 2. Open a terminal window
-3. Configure your anaconda setup
+3. Configure Anaconda/Miniconda
    * Set your channel priority to strict: `conda config --set channel_priority strict`
    * On a **JupyterHub** instance you will need to store your conda environment in your **home directory** so that the environments will persist across JupyterHub sessions: `conda config --prepend envs_dirs ~/.conda/envs   # Store environments in local dir for JupyterHub`
 4. Install the remaining requirements:
