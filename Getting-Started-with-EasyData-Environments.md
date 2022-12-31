@@ -1,4 +1,4 @@
-Let's say that you want to use EasyData to manage your environments reproducibly. Here's a tutorial outlining how you can get up and running managing your environments this way. Here are the lessons that we'll cover.
+Let's say that you want to use EasyData to manage your environments reproducibly. Here's a tutorial outlining how you can get up and running managing your environments this way. Here's what we'll cover.
 
 1. Create your repo (also called a project) based on an EasyData project template
    * Create a project using an EasyData cookie cutter template
