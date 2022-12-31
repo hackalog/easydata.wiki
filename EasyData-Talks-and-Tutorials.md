@@ -21,3 +21,10 @@ In this talk, I walk you through the challenges of creating a reproducible, main
 Tired of wasting your time and energy re-doing work that you’ve done before? Want to reduce the hidden costs that come with collaboration? In this hands-on tutorial, we’ll uncover the overlooked parts of making your data science workflow reproducible. You’ll learn about gotchas, reproducibility bugs, and better defaults along the way.
 #### Repo
 [https://github.com/acwooding/easydata-tutorial](https://github.com/acwooding/easydata-tutorial)
+
+### [Up your Bus Number - A Reproducible Data Science Workflow - Kjell Wooding, Amy Wooding | PyData NYC 2018](https://www.youtube.com/watch?v=x7gukmVdAxw)
+#### Summary
+How fragile is your data science pipeline? Can you recover from a laptop crash? Can you reproduce last year's analysis? (Can your co-workers?) This tutorial will take you through the process of making your data science work reproducible: from using the right tools, to creating reproducible workflows, to patterns for testing, automating, and sharing your results.
+#### Repo
+**Warning**: Based off a very old version of EasyData, so the how-tos are out of date
+[https://github.com/hackalog/bus_number](https://github.com/hackalog/bus_number)
