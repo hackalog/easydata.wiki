@@ -2,7 +2,7 @@ Let's say that you want to use EasyData to manage your environments reproducibly
 
 The best time to use an EasyData template is when you first create your project/repo. 
 
-We recommend using **Step 1** to create every project you work with so that there is at least a 1:1 ratio between your conda environments and your projects (there are many issues with having more than one repo using the same conda environment, so whatever you do **please don't use a monolithic environment to rule them all** for more on this see Tip #2 of [Kjell's talk on building reproducible workflows](https://youtu.be/cCzkL9DhWEE?t=365). 
+We recommend using **Step 1** to create every project you work with so that there is at least a 1:1 ratio between your conda environments and your projects. There are many issues with having more than one repo using the same conda environment, so whatever you do **please don't use a monolithic environment to rule them all**. For more on this idea see Tip #2 of [Kjell's talk on building reproducible workflows](https://youtu.be/cCzkL9DhWEE?t=365). 
 
 1. Create your repo (also called a project) based on an EasyData project template
    * Create a project using an EasyData cookie cutter template
