@@ -18,7 +18,7 @@ Let's say that you want to use EasyData to manage your environments reproducibly
    * Customize your environment variables
    * Customizing your local config to include credentials
 
-# Install Requirements
+# 1. Install Requirements
 This is a setup step that you only need to do once. After this is done, you shouldn't need to do this step again. Occasionally it may be necessary to update your requirements. 
 
 1. [Install anaconda](https://www.anaconda.com/products/distribution): if you don't already have anaconda or miniconda, you'll need to install it following the instructions for your platform (MacOS/Windows/Linux)
@@ -32,7 +32,7 @@ pip install ruamel.yaml
 
 We've created a conda environment that we'll use to create EasyData projects `easydata` to house the other requirements. Once this environment exists as created above, we won't need to create it again.
 
-# Create your EasyData repo
+# 1. Create your EasyData repo
 The best time to use an EasyData template is when you first create your project/repo. We will assume that you are starting your project from scratch.
 
 **Note**: We recommend using EasyData to create every project you work with so that there is at least a 1:1 ratio between your conda environments and your projects. There are many issues with having more than one repo using the same conda environment, so whatever you do **please don't use a monolithic environment to rule them all**. For more on this idea see Tip #2 of [Kjell's talk on building reproducible workflows](https://youtu.be/cCzkL9DhWEE?t=365). 
@@ -58,6 +58,6 @@ git branch easydata   # tag for future easydata upgrades
 ```
 3. Tag this branch for future EasyData updates
 
-# Explore the default settings
-# Customize your conda environment
-# Customize your local settings
+# 3. Explore the default settings
+# 4. Customize your conda environment
+# 5. Customize your local settings
