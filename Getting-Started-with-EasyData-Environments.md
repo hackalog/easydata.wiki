@@ -1,4 +1,4 @@
-Let's say that you want to use EasyData to manage your environments reproducibly. Here's a tutorial outlining how you can get up and running managing your environments this way. Here's what we'll cover.
+Let's say that you want to use EasyData to manage your environments in a way to help stave off dependency hell. Here's a tutorial outlining how you can get up and running managing your environments the EasyData way. Here's what we'll cover.
 
 1. [Install requirements](#install-requirements)
    * Installing Anaconda or Miniconda
