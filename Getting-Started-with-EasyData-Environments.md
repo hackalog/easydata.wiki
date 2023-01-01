@@ -236,9 +236,9 @@ This should output the `/alternate/bigdata/path`.
 >>> python -c "import  <my-module-name>;  <my-module-name>.paths['data_path'] = ${project_path}/data"
 ```
 
-### For more information
+For more information on `paths` see
 ```python
->>> from  {{ cookiecutter.module_name }} import paths
+>>> from  <my-module-name> import paths
 >>> help(paths)
 ```
 
