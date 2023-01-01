@@ -2,7 +2,7 @@ Let's say that you want to use EasyData to manage your environments in a way to 
 
 1. [Install requirements](#1-install-requirements)
    * Installing Anaconda or Miniconda
-   * Creating an easydata conda environment
+   * Installing a base environment
 1. [Create your repo (also called a project) based on an EasyData project template](#2-create-your-easydata-repo)
    * Create a project using an EasyData cookiecutter template
    * Initialize the project as a GitHub repo
