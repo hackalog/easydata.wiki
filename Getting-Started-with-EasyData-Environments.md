@@ -1,19 +1,19 @@
 Let's say that you want to use EasyData to manage your environments in a way to help stave off dependency hell. Here's a tutorial outlining how you can get up and running managing your environments the EasyData way. Here's what we'll cover.
 
-1. [Install requirements](#install-requirements)
+1. [Install requirements](#1-install-requirements)
    * Installing Anaconda or Miniconda
    * Creating an easydata conda environment
-1. [Create your repo (also called a project) based on an EasyData project template](#create-your-easydata-repo)
+1. [Create your repo (also called a project) based on an EasyData project template](#2-create-your-easydata-repo)
    * Create a project using an EasyData cookiecutter template
    * Initialize the project as a GitHub repo
-2. [Create and explore the default environment](#create-and-explore-the-default-environment)
+2. [Create and explore the default environment](#3-create-and-explore-the-default-environment)
    * Create and explore the default project conda environment
    * Explore the default paths
-3. [Customize your conda environment](#customize-your-conda-environment)
+3. [Customize your conda environment](#4-customize-your-conda-environment)
    * Updating the environment
    * Checking your updates back into the project repo
    * Deleting and recreating the environment
-5. [Customize your local settings (things you shouldn't check in to a repo)](#customize-your-local-settings)
+5. [Customize your local settings (things you shouldn't check in to a repo)](#5-customize-your-local-settings)
    * Customize your local paths configuration
    * (WIP) Customize your environment variables
    * (WIP) Customizing your local config to include credentials
