@@ -33,7 +33,7 @@ conda activate easydata
 pip install ruamel.yaml
 ```
 
-We've created a conda environment that we'll use to create EasyData projects `easydata` to house the other requirements. Once this environment exists as created above, we won't need to create it again.
+We've created a conda environment named `easydata` that we'll use to create EasyData projects. Once this environment exists as created above, we won't need to create it again.
 
 # 2. Create your EasyData repo
 The best time to use an EasyData template is when you first create your project/repo. We will assume that you are starting your project from scratch.
