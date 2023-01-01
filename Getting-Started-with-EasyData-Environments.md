@@ -5,7 +5,7 @@ Let's say that you want to use EasyData to manage your environments in a way to 
    * Creating an easydata conda environment
 1. [Create your repo (also called a project) based on an EasyData project template](#create-your-easydata-repo)
    * Create a project using an EasyData cookiecutter template
-   * Initialize the project as a git repo
+   * Initialize the project as a GitHub repo
 2. [Create and explore the default environment](#create-and-explore-the-default-environment)
    * Create and explore the default project conda environment
    * Explore the default paths
@@ -15,8 +15,8 @@ Let's say that you want to use EasyData to manage your environments in a way to 
    * Deleting and recreating the environment
 5. [Customize your local settings (things you shouldn't check in to a repo)](#customize-your-local-settings)
    * Customize your local paths configuration
-   * Customize your environment variables
-   * Customizing your local config to include credentials
+   * (WIP) Customize your environment variables
+   * (WIP) Customizing your local config to include credentials
 
 # 1. Install Requirements
 This is a setup step that you only need to do once per machine. After this is done, you shouldn't need to do this step again. Occasionally it may be necessary to update your requirements. 
@@ -53,8 +53,8 @@ We've now created a project filled with the EasyData template files in `<my-repo
 1. Check that the conda binary is specified correctly: check that the output of `which conda` matches the line of `CONDA_EXE` in `Makefile.include`. If not, update the `Makefile.include` file accordingly.
 1. Check that all requirements were installed: `make check_requirements`
 
-## Initialize the project as a git repo
-We'd like to use git to keep track of changes that are made to our project. Now is the best time to initialize the git repo.
+## Initialize the project as a GitHub repo
+We'd like to use git to keep track of changes that are made to our project. Now is the best time to initialize the git repo and create the GitHub connection. (Alternately, use GitLab or BitBucket via morally the same instructions).
 
 1. Navigate into the project: `cd <my-repo-name>` as entered into the prompts of the previous step
 2. Initialize the repo:
@@ -64,7 +64,8 @@ git add .
 git commit -m "initial import"
 git branch easydata   # tag for future easydata upgrades
 ```
-3. Create a GitHub version of your repo. Follow the [GitHub instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) and name your GitHub repo `<my-repo-name>`. Follow the instructions at the bottom of the resulting Quick Setup page, under "Import code from an old repository" to import this project to your new repository. To do so, click Import code.
+3. Create a GitHub version of your repo. Follow the [GitHub instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) and name your GitHub repo `<my-repo-name>`. 
+4. Import your code to GitHub: Follow the instructions at the bottom of the resulting Quick Setup page, under "Import code from an old repository" to import this project to your new repository. To do so, click Import code.
 
 # 3. Create and explore the default environment
 The EasyData template project `<my-repo-name>` is populated with recommended default settings. Defaults that we've developed over time that work as a nice base for most folks who are creating a data science related project. It's a great place to start, and until you're familiar with how and why these defaults work in most cases, we don't recommend messing with them.
@@ -80,6 +81,7 @@ First off, the EasyData template comes with everything that you need to create a
 1. From the project base run `jupyter notebook` or `jupyter lab`
 1. Create a new notebook named `easydata-test.ipynb`
 1. Select the `<my-repo-name>` environment from within the notebook: Select **Kernel -> Change kernel -> Python[conda env:<my-repo-name>]**. 
+1. Check that it's finding the right environment by running `conda list` in a cell. The output should include `# packages in environment at <path-to-environment>:` where the `<path-to-environment>` ends in `<my-repo-name>`. 
 
 **Troubleshooting**: If you don't seem to have the option to select the correct environment, make sure that you ran `jupyter notebooks` with the `<my-repo-name>` conda environment enabled, and that `which jupyter` points to the correct (`<my-repo-name>`) version of jupyter. Furthermore, if you're on a JupyterHub instance, check that you followed the JupyterHub instructions in the [Install Requirements](#install-requirements) section.
 
@@ -114,17 +116,17 @@ template_path = ${project_path}/reference/templates
 abfs_cache = ${interim_data_path}/abfs_cache
 ```
 
-Note that, for chicken-and-egg reasons, `catalog_path` (the location of the `config.ini` file used to specify the paths) is **not specified** in this file. It is set upon module instantiation (when ` {{ cookiecutter.module_name }}` is imported) and is write-protected.
+Note that, for chicken-and-egg reasons, `catalog_path` (the location of the `config.ini` file used to specify the paths) is **not specified** in this file. It is set upon module instantiation (when `<my-module-name>` is imported) and is write-protected.
 
 ### Accessing `paths` from Python
 
 You can access any of the default paths in python code once `paths` has been imported via the name of the path. For example, to access the `data_path`, 
 ```python
-from {{ cookiecutter.module_name }} import paths
+from <my-module-name> import paths
 
 paths['data_path']
 ```
-where `{{ cookiecutter.module_name }}` is the module name specified when answering the project prompts. If you've forgotten the module name, look it up in `.easydata.yml`. Typically `{{ cookiecutter.module_name }}` is set to `src`. 
+where `<my-module-name>` is the module name specified when answering the project prompts. If you've forgotten the module name, look it up in `.easydata.yml`. Typically `<my-module-name>` is set to `src`. 
 
 **Exercise**: Check that the `paths` mechanism resolves to the correct paths as laid out in the default project.
 
@@ -174,6 +176,7 @@ If you want your environment changes to be immediately available in your running
 %load_ext autoreload
 %autoreload 2
 ```
+We like to do this at the beginning of our notebooks.
 
 #### Checking your updates back into the project repo
 To share your updated environment, check in your `environment.yml` file so others can use it. We'll follow the [EasyData git workflow](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/git-workflow.md)
@@ -181,76 +184,54 @@ To share your updated environment, check in your `environment.yml` file so other
 1. Stage the changes: `git add -p environment.yml` and include the desired changes, discarding the rest
 1. Commit the changes: `git commit -m "update the environment file"
 1. Push to your origin: `git push origin update-environment`
-1. [Create a pull request to the main branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
+1. [Create a pull request (PR) to the main branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
 1. Merge this PR: If you look at the PR, the only changes should be to the `environment.yml` file. If all looks well, merge this PR.
+1. Incorporate changes back into your local setup: 
+```bash
+git checkout main
+git fetch origin
+git merge origin/main
+```
+The local `main` branch will now have the updated `environment.yml`. While it seems a bit roundabout here, we recommend always using GitHub PRs to keep track of changes. This allows for the adoption of a [multi-user workflow using a `upstream`](https://github.com/hackalog/easydata/wiki/GitHub-%28GitLab%29-Workflow-Cheat-Sheet) seamlessly. 
 
 #### Deleting and recreating the environment
+Maybe you don't need a package that you thought you did. Maybe you need to make space on your machine. At any point you can nuke your environment from orbit. 
 
-
-
-
-### Nuke it from orbit
-Sometimes, you need to be sure. Making things reproducible means that blowing things away completely and rebuilding from scratch is always an option. To do so:
+Test this out:
 ```
 conda deactivate
 make delete_environment
-make create_environment
-conda activate {{ cookiecutter.repo_name }}
-touch environment.yml
-make update_envrionment
 ```
-and then proceed with managing your environment as above.
+The environment is now gone. However, it can be recreated at any time.
 
+Now recreate the environment:
+```
+make create_environment
+conda activate <my-repo-name>
+touch environment.yml
+make update_environment
+```
 
+While it may not resolve exactly as before (the `environment.<architecture>.lock.yml` file may be different), what you want as specified in `environment.yml` will match what was asked for.
 
 # 5. Customize your local settings
 
+Recall that one of the Easydata design goals is to ensure that hardcoded paths should not be checked into your git repository. To this end, paths should **never be set from within notebooks or source code that is checked-in** to git. If you wish to modify a path on your local system, we recommend using python from the command line. Let's try it.
 
-
-
-### Modifying paths
-
-Recall that one of the Easydata design goals is to ensure that hardcoded paths should not be checked into your git repository. To this end, paths should **never be set from within notebooks or source code that is checked-in** to git. If you wish to modify a path on your local system, edit `config.ini` directly, or use python from the command line, as shown show below:
-
+1. Try re-setting the default `data_path`:
 ```bash
->>> python -c "import  {{ cookiecutter.module_name }};  {{ cookiecutter.module_name }}.paths['project_path'] = /alternate/bigdata/path"
+>>> python -c "import  <my-module-name>;  <my-module-name>.paths['data_path'] = /alternate/bigdata/path"
 ```
-
-When accessed from Python, you'll immediately see the paths have all changed:
-
+1. Open the `easydata-test.ipynb` notebook in the <my-repo-name> environment (as explained above)
+1. Run the following in a cell:
 ```python
->>> for name, location in paths.items():
->>>     print(f"{name}: {location}")
-data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data
-raw_data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data/raw
-interim_data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data/interim
-processed_data_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}/data/processed
-project_path: /alternate/bigdata/path/{{ cookiecutter.repo_name }}
+from <my-module-name> import paths
+paths['data_path']
 ```
-as has `config.ini`:
-
+This should output the `/alternate/bigdata/path`. 
+1. Reset to the default `data_path`: Navigate to the command line and run
 ```bash
->>> cat catalog/config.ini
-[Paths]
-data_path = ${project_path}/data
-raw_data_path = ${data_path}/raw
-interim_data_path = ${data_path}/interim
-processed_data_path = ${data_path}/processed
-project_path:/alternate/bigdata/path
-```
-
-### Accessing the unresolved paths from Python
-
-If you ever need to see the raw (non-resolved) versions of the paths from within Python, use `paths.data`:
-
-```python
->>> for name, location in paths.data.items():
->>>     print(f"{name}: {location}")
-data_path:${project_path}/data
-raw_data_path:${data_path}/raw
-interim_data_path:${data_path}/interim
-processed_data_path:${data_path}/processed
-project_path:/alternate/bigdata/path
+>>> python -c "import  <my-module-name>;  <my-module-name>.paths['data_path'] = ${project_path}/data"
 ```
 
 ### For more information
@@ -259,11 +240,11 @@ project_path:/alternate/bigdata/path
 >>> help(paths)
 ```
 
+Coming soon...
+* (WIP) Customize your environment variables
+* (WIP) Customizing your local config to include credentials
 
 
-One of the features we love about originally basing Easydata off of cookiecutter-datascience is the thoughtful project organization structure and description that it includes as part of the template [README](https://github.com/hackalog/easydata) file. We love that. And while we've made our own tweaks, we haven't strayed far from the original. 
-
-YOUR NEXT TASK for this stage of the quest: explore the "Project Organization" section of the (mostly) default Easydata [README.md](https://github.com/acwooding/easydata-tutorial/blob/0a810e6c622b26d6453e4ee1bded5be6d1e7b1d9/README.md) for this repo. If you look closely, you'll find the next stop on your Quest for Reproducibility.
 
 
 Other setup things: we didn't set up ssh to GitHub, didn't talk about using git
