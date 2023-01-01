@@ -97,6 +97,8 @@ We like to think of these two files are representing two different perspectives:
 ## Explore the default paths
 As hardcoded paths are a notorious source of reproducibility issues, EasyData attempts to avoid path-related issues by introducing a mechanism to handle paths. These paths are part of the local configuration that point to the location of directories in this project through code. By default, these depend on the out-of-the-box project organization that is described at the bottom of the README file in the project.
 
+One of the features we love about originally basing Easydata off of cookiecutter-datascience is the thoughtful project organization structure and description that it includes as part of the template [README](https://github.com/hackalog/easydata) file. We love that. And while we've made our own tweaks, we haven't strayed far from the original. 
+
 The goal of the `paths` mechanism is to help ensure that **hardcoded path data is never checked-in** to the git repository.
 
 The default paths are all relative to the `catalog_path`, the exact location of the local config file `catalog/config.ini` (don't move this file!)
@@ -244,16 +246,4 @@ Coming soon...
 * (WIP) Customize your environment variables
 * (WIP) Customizing your local config to include credentials
 
-
-
-
-Other setup things: we didn't set up ssh to GitHub, didn't talk about using git
-
-### Quick References
-
-* [README](../README.md)
-* [Setting up and Maintaining your Conda Environment Reproducibly](conda-environments.md)
-* [Getting and Using Datasets](datasets.md)
-* [Using Notebooks for Analysis](notebooks.md)
-* [Sharing your Work](sharing-your-work.md)
-* [Troubleshooting Guide](troubleshooting.md)
+Other setup things: we didn't set up ssh to GitHub, didn't talk about using git, troubleshooting guide
