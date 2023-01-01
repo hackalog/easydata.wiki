@@ -19,7 +19,7 @@ Let's say that you want to use EasyData to manage your environments reproducibly
    * Customizing your local config to include credentials
 
 # 1. Install Requirements
-This is a setup step that you only need to do once. After this is done, you shouldn't need to do this step again. Occasionally it may be necessary to update your requirements. 
+This is a setup step that you only need to do once per machine. After this is done, you shouldn't need to do this step again. Occasionally it may be necessary to update your requirements. 
 
 1. [Install anaconda](https://www.anaconda.com/products/distribution): if you don't already have anaconda or miniconda, you'll need to install it following the instructions for your platform (MacOS/Windows/Linux)
 2. Open a terminal window
