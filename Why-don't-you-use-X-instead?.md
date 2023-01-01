@@ -21,7 +21,7 @@ We tried. We really did. In the end, while it had some nice features (notably `p
 And for the record, no, it [isn't python's recommended packaging tool](https://np.reddit.com/r/Python/comments/8jd6aq/why_is_pipenv_the_recommended_packaging_tool_by/). We got bit by that claim, too.
 
 ### [Poetry](https://github.com/python-poetry/poetry)
-We like the .toml format.
+We like the .toml format. However, the tendency (and recommendation) to pin versions in a way similar to javascript leads to a dependency nightmare. We need all of the flexibility we can to resolve the environment.
 
 
 ## DAG Managers
