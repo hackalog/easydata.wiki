@@ -267,9 +267,9 @@ On the initial project creation there is a dummy `.env` file. Go ahead and open 
 ```
 
 Now, let's add an environment variable to the `.env` file and see what happens. File format of the .env is the same as used to set bash environment variables; i.e.:
-
+```bash
 TEST_SECRET="test_secret"
-
+```
 Open your `.env` file in an editor and append the previous line to the file and save it.
 
 The default EasyData `.gitignore` file includes `.env`, which automatically makes git...wait for it...ignores the file. This means that for any other checkout of your repo, a `.env` file will need to be created from scratch. This is the point as what goes in here should never be shared via git, and should be shared via other safer means.
