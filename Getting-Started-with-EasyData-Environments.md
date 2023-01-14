@@ -15,8 +15,7 @@ Let's say that you want to use EasyData to manage your environments in a way to 
    * Deleting and recreating the environment
 5. [Customize your local settings (things you shouldn't check in to a repo)](#5-customize-your-local-settings)
    * Customize your local paths configuration
-   * (WIP) Customize your environment variables
-   * (WIP) Customizing your local config to include credentials
+   * Customize your environment variables and secret storage
 
 # 1. Install Requirements
 This is a setup step that you only need to do once per machine. After this is done, you shouldn't need to do this step again. Occasionally it may be necessary to update your requirements. 
@@ -218,6 +217,7 @@ While it may not resolve exactly as before (the `environment.<architecture>.lock
 
 # 5. Customize your local settings
 
+## Customize your local paths
 Recall that one of the Easydata design goals is to ensure that hardcoded paths should not be checked into your git repository. To this end, paths should **never be set from within notebooks or source code that is checked-in** to git. If you wish to modify a path on your local system, we recommend using python from the command line. Let's try it.
 
 1. Try re-setting the default `data_path`:
@@ -242,8 +242,83 @@ For more information on `paths` see
 >>> help(paths)
 ```
 
-Coming soon...
-* (WIP) Customize your environment variables
-* (WIP) Customizing your local config to include credentials
+## Customize your environment variables and secret storage
+We recommend using a `.env` file together with [`python-dotenv`](https://github.com/theskumar/python-dotenv) to manage your secrets, credentials and other environment variables that need to be set but should **not be checked in to source control (e.g. git)**. This is the place to put your access credentials to AWS, Azure, or Google Cloud and other remote services.
 
-Other setup things: we didn't set up ssh to GitHub, didn't talk about using git, troubleshooting guide
+By default, we recommend putting a `.env` file in your project path:
+```
+paths['project_path'] / ".env"
+```
+
+On the initial project creation there is a dummy `.env` file. Go ahead and open it up, it should look similar to this:
+```
+# Environment variables go here, can be read by `python-dotenv` package:
+#
+#   `src/script.py`
+#   ----------------------------------------------------------------
+#    import dotenv
+#
+#    project_dir = os.path.join(os.path.dirname(__file__), os.pardir)
+#    dotenv_path = os.path.join(project_dir, '.env')
+#    dotenv.load_dotenv(dotenv_path)
+#   ----------------------------------------------------------------
+#
+# DO NOT ADD THIS FILE TO VERSION CONTROL!
+```
+
+Now, let's add an environment variable to the `.env` file and see what happens. File format of the .env is the same as used to set bash environment variables; i.e.:
+
+TEST_SECRET="test_secret"
+
+Open your `.env` file in an editor and append the previous line to the file and save it.
+
+The default EasyData `.gitignore` file includes `.env`, which automatically makes git...wait for it...ignores the file. This means that for any other checkout of your repo, a `.env` file will need to be created from scratch. This is the point as what goes in here should never be shared via git, and should be shared via other safer means.
+
+To see this, run `git status` and note that the `.env` file does not appear even though it has been edited.
+
+Let's look at how to access the contents of the `.env` file now.
+
+To access environment variables, `python-dotenv` will traverse directories until it finds a file called `.env`, and then create environment variables out of the contents of this file.
+
+Open a Jupyter notebook and use an ipython magic to load_dotenv as follows:
+
+```python
+%load_ext dotenv
+%dotenv
+```
+
+Note: In a `.py` file, you can add this:
+```python
+from dotenv import load_dotenv
+
+load_dotenv()
+```
+
+Voila, the environment variables have been loaded, and can be accessed using the usual Python `os.environ` dictionary. To check that this worked, let's try and access the `TEST_SECRET`.
+
+Now try:
+
+```python
+import os
+
+os.environ['TEST_SECRET']
+```
+
+If you've done it correctly, you'll have your answer: `test_secret`.
+
+In this way you can use environment variables to store credentials at a project (EasyData repo) level without ever having to check them in.
+
+
+# Conclusion
+At this point you've now set up your environment reproducibly the EasyData way, and will be set to start using and updating your environments as above. This is only the tip of the iceberg, and here are some other references that may be helpful. 
+
+* Customized EasyData docs: in any EasyData repo, there are reference documents under `references/easydata` that cover:
+   * more on conda environments
+   * more on paths
+   * git configuration (including setting up ssh with GitHub)
+   * git workflows
+   * tricks for using Jupyter notebooks in an EasyData environment
+   * troubleshooting
+   * recommendations for how to share your work
+* [The EasyData documentation on read the docs](https://cookiecutter-easydata.readthedocs.io/en/latest/?badge=latest)
+* [The EasyData wiki](https://github.com/hackalog/easydata/wiki)
