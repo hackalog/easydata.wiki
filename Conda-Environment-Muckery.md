@@ -9,3 +9,5 @@ We use `scripts/split_pip.py` to split the original `environment.yml` file into 
 ## Using `conda install` instead of `conda env update`
 We tried using derivative `.yml` files and `conda env` but `conda env create` and `conda env update` frustratingly don't allow for all the parameter that `conda create` and `conda install` allow for. In particular, `conda install` by default tries a solve where it freezes the existing packages but if that doesn't resolve, drops to a flexible solve where already installed packages may be altered. This is can be managed by a `--freeze-installed` or `--no-update-deps` flag. However in `conda env` it seems to use the frozen solver by default. As far as I can tell at this time it doesn't use the exact same default solver settings as `conda install` and there are precious few parameters that `conda env` takes to modify this. Given how hair-brained and difficult it is to get a solve with some of our heavy data science dependencies, this constraint is not worth having. 
 
+In short, with the exact same requirements, `conda install` will solve, but `conda env update` will not. 
+
