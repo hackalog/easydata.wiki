@@ -11,5 +11,9 @@ EasyData is a template and workflow intended to make reproducible data science e
 * We're classifying classes of [[Reproducibility Bugs]] as we encounter them.
 * There are a lot of tools out there. Before you ask, read [[Why don't you use X instead?]]
 
-## For EasyData Developers
+## Updating an EasyData Repo
 * Ever wanted to update the easydata template in an existing project? Use this workflow: [[Merging Easydata Changes into a Generated Project]]
+
+## Notes to Self
+Notes to ourselves for why we did things certain ways
+* [[Conda Environment Muckery]]
