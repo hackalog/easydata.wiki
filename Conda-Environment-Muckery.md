@@ -1,4 +1,4 @@
-We have had to hack around `conda env` and `conda` not working in ways that are consistent with how we want them to work. 
+We have had to hack around `conda env` and `conda` not working in ways that are consistent with how we want them to work to have predictably shareable environments.
 
 Here are some workarounds and why:
 
