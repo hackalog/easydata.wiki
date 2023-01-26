@@ -34,6 +34,8 @@
    * [Reproducibility Bugs](https://github.com/hackalog/easydata/wiki/Reproducibility-Bugs)
    * [Testing changes to Easydata](https://github.com/hackalog/easydata/wiki/Testing-changes-to-Easydata)
    * [Why don't you use X instead?](https://github.com/hackalog/easydata/wiki/Why-don't-you-use-X-instead%3F)
+
+## Blog Posts
 * Hackalog Blog
    * [API Ch-ch-changes](https://hackalog.github.io/api-changes)A quick guide to the changes in EasyData 2 - June 2, 2021
    * [Making a git-friendly Catalog Format](https://hackalog.github.io/git-friendly-catalog) API Lessons learned from a year of building (and using) Easydata - May 25, 2021
