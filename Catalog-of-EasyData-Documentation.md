@@ -36,7 +36,9 @@
    * [Why don't you use X instead?](https://github.com/hackalog/easydata/wiki/Why-don't-you-use-X-instead%3F)
 
 ## [[EasyData Talks and Tutorials]]
-
+   * [Makefiles: One Great Trick for Making Your Conda Environments More Managable | PyData Global 2021](https://www.youtube.com/watch?v=cCzkL9DhWEE)
+   * [Love Your (Data Scientist) Neighbour - Amy Wooding | PyData Global 2021](https://youtu.be/KrIRTPvzLHM?t=45)
+   * [Up your Bus Number - A Reproducible Data Science Workflow - Kjell Wooding, Amy Wooding | PyData NYC 2018](https://www.youtube.com/watch?v=x7gukmVdAxw)
 
 ## Blog Posts
 * Hackalog Blog
@@ -53,3 +55,6 @@
 
 ## Repos
 * [ReproAllTheThings](https://github.com/acwooding/ReproAllTheThings)
+* https://github.com/hackalog/bus_number
+* https://github.com/acwooding/easydata-tutorial
+* https://github.com/hackalog/make_better_defaults
