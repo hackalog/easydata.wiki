@@ -37,11 +37,15 @@
 
 ## Blog Posts
 * Hackalog Blog
-   * [API Ch-ch-changes](https://hackalog.github.io/api-changes)A quick guide to the changes in EasyData 2 - June 2, 2021
+   * [API Ch-ch-changes](https://hackalog.github.io/api-changes) A quick guide to the changes in EasyData 2 - June 2, 2021
    * [Making a git-friendly Catalog Format](https://hackalog.github.io/git-friendly-catalog) API Lessons learned from a year of building (and using) Easydata - May 25, 2021
    * [Cache is Magic](https://hackalog.github.io/cache-magic) Caching is finicky, but magical when you get it right. - May 6, 2020
    * [Implementing the DatasetGraph](https://hackalog.github.io/dataset-graph) How the Dataset DAG became a hypergraph became the DatasetGraph. - May 4, 2020
-   * [Building Transformers and Datasets](https://hackalog.github.io/transformers-and-datasets) The Easydata Dataset dependency hypergraph, described.
+   * [Building Transformers and Datasets](https://hackalog.github.io/transformers-and-datasets) The Easydata Dataset dependency hypergraph, described. - April 13, 2020
+   * [Building a Dataset Dependency Graph for Easydata](https://hackalog.github.io/dataset-dag) We thought we were building a graph of dependencies. Turns out we had a hypergraph. - March 30, 2020
+   * [Reproducible Data Science](https://hackalog.github.io/reproducibility) What's the hardest part about reproducible data science? Recognizing the hard parts. - February 20, 2020
+   * [The Self-Documenting Makefile](https://hackalog.github.io/makefile-add-help) How to include a self-documenting `show-help` target in every `Makefile` you create, and make it your default rule. - January 28, 2020
+   * [Myths of the Python Environment Managers](https://hackalog.github.io/virtualenvs) - January 20, 2020
 
 
 ## Repos
