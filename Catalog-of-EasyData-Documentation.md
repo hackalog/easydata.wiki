@@ -1,5 +1,11 @@
 * [README](https://github.com/hackalog/easydata)
 * [Read the Docs](https://cookiecutter-easydata.readthedocs.io/en/latest/?badge=latest)
+   * What is EasyData
+   * EasyData Opinions (design choices that went into how EasyData was built)
+   * Datasets (about the `Datset` object)
+   * Example Notebooks
+      * Basic Starter Notebook
+      * Template notebooks for how to create common Dataset objects
 * [Built-in Docs](https://github.com/hackalog/easydata/tree/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata). These are part of the template and are generated as part of an easydata repo under `reference/easydata`
    * [Setting up and Maintaining your Conda Environment (Reproducibly)](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/conda-environments.md)
    * [Getting and Using Datasets](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/datasets.md)
