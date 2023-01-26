@@ -54,7 +54,7 @@
 
 
 ## Repos
-* [ReproAllTheThings](https://github.com/acwooding/ReproAllTheThings)
+* [ReproAllTheThings](https://github.com/acwooding/ReproAllTheThings) Showcase for the Easydata framework (and regular test case) created by reproducing the EmbedAllTheThings notebooks by jc-healy.
 * [EasyData Tutorial](https://github.com/acwooding/easydata-tutorial) Supporting materials for the 2021 Pydata Global Tutorial "Love your (Data Science) Neighbour"
 * [Make Better Defaults](https://github.com/hackalog/make_better_defaults) Improving your data science workflows with "make". A Pydata Global 2021 Talk
 * [Up Your Bus Number](https://github.com/hackalog/bus_number) Up Your Bus Number: A Primer for Reproducible Data Science. A Pydata NYC 2018 Tutorial.
