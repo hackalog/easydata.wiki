@@ -35,5 +35,12 @@
    * [Testing changes to Easydata](https://github.com/hackalog/easydata/wiki/Testing-changes-to-Easydata)
    * [Why don't you use X instead?](https://github.com/hackalog/easydata/wiki/Why-don't-you-use-X-instead%3F)
 * Hackalog Blog
+   * [API Ch-ch-changes](https://hackalog.github.io/api-changes)A quick guide to the changes in EasyData 2 - June 2, 2021
+   * [Making a git-friendly Catalog Format](https://hackalog.github.io/git-friendly-catalog) API Lessons learned from a year of building (and using) Easydata - May 25, 2021
+   * [Cache is Magic](https://hackalog.github.io/cache-magic) Caching is finicky, but magical when you get it right. - May 6, 2020
+   * [Implementing the DatasetGraph](https://hackalog.github.io/dataset-graph) How the Dataset DAG became a hypergraph became the DatasetGraph. - May 4, 2020
+   * [Building Transformers and Datasets](https://hackalog.github.io/transformers-and-datasets) The Easydata Dataset dependency hypergraph, described.
+
+
 ## Repos
 * [ReproAllTheThings](https://github.com/acwooding/ReproAllTheThings)
