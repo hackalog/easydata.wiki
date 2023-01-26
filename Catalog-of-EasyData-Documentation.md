@@ -34,3 +34,6 @@
    * [Reproducibility Bugs](https://github.com/hackalog/easydata/wiki/Reproducibility-Bugs)
    * [Testing changes to Easydata](https://github.com/hackalog/easydata/wiki/Testing-changes-to-Easydata)
    * [Why don't you use X instead?](https://github.com/hackalog/easydata/wiki/Why-don't-you-use-X-instead%3F)
+
+## Example Repos
+* [ReproAllTheThigns](https://github.com/acwooding/ReproAllTheThings)
