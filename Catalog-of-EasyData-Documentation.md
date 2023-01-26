@@ -36,4 +36,4 @@
    * [Why don't you use X instead?](https://github.com/hackalog/easydata/wiki/Why-don't-you-use-X-instead%3F)
 
 ## Example Repos
-* [ReproAllTheThigns](https://github.com/acwooding/ReproAllTheThings)
+* [ReproAllTheThings](https://github.com/acwooding/ReproAllTheThings)
