@@ -55,6 +55,6 @@
 
 ## Repos
 * [ReproAllTheThings](https://github.com/acwooding/ReproAllTheThings)
-* https://github.com/hackalog/bus_number
-* https://github.com/acwooding/easydata-tutorial
-* https://github.com/hackalog/make_better_defaults
+* [EasyData Tutorial](https://github.com/acwooding/easydata-tutorial) Supporting materials for the 2021 Pydata Global Tutorial "Love your (Data Science) Neighbour"
+* [make_better_defaults](https://github.com/hackalog/make_better_defaults) Improving your data science workflows with "make". A Pydata Global 2021 Talk
+* [Up Your Bus Number](https://github.com/hackalog/bus_number) Up Your Bus Number: A Primer for Reproducible Data Science. A Pydata NYC 2018 Tutorial.
