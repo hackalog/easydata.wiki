@@ -1,0 +1,8 @@
+* [README](https://github.com/hackalog/easydata)
+* [Read the Docs](https://cookiecutter-easydata.readthedocs.io/en/latest/?badge=latest)
+* [Built-in Docs](https://github.com/hackalog/easydata/tree/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata) (these are part of the template and stay with any easydata generated repo)
+   * [Setting up and Maintaining your Conda Environment (Reproducibly)](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/conda-environments.md)
+   * [Getting and Using Datasets](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/datasets.md)
+   * [Setting up git and Checking Out the Repo](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/git-configuration.md)
+   * [The Easydata Git Workflow](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/git-workflow.md)
+   * [](https://github.com/hackalog/easydata/blob/master/%7B%7B%20cookiecutter.repo_name%20%7D%7D/reference/easydata/notebooks.md)
