@@ -1,6 +1,17 @@
 ## Talks
+### [Zeno Does Data Science- The Paradoxical Quest for Reproducibility - Kjell Wooding | PyData NYC 2022](https://youtu.be/-F7UVIdEl7Y)
 
-### [Makefiles: One Great Trick for Making Your Conda Environments More Managable | PyData Global 2021](https://www.youtube.com/watch?v=cCzkL9DhWEE)
+#### Summary
+How do you make your data science processed reproducible? There's a lot of really hard problems hidden in that question. This talk describes a multi-year journey towards reproducibility at the Tutte Institute, and exposes the tradeoffs that we have made to get close to that goal.
+
+#### Description
+It sounds so easy on paper: "Let's make our data science processes reproducible!" And while parts of the journey feel pretty good, we soon find ourselves confronting the hard problems that we initially pushed aside. Looking closely, these problems seem harder than the problem we started with, and so on, ad-infinitum.
+
+Getting to reproducibility feels like Zeno's paradox: to get to our finish line (reproducibility!), we must first go halfway (through the hard parts); before we can go halfway, we have to go a quarter of the way (through the REALLY hard parts), and so on, until we find ourselves confronting an infinitude of really, really hard problems.
+
+This talk describes our journey towards reproducibility: the tools, techniques, workflows, and brutal hacks that have gotten us ever closer to the holy grail of reproducible data science. Along the way, we dig into some of the hard problems we have faced, and the even harder sub-problems that underlie them, and the compromises we have made to draw a line that is "close enough" to our finish line: reproducible data science for heterogeneous workgroups.
+
+### [Makefiles: One Great Trick for Making Your Conda Environments More Managable - Kjell Wooding | PyData Global 2021](https://www.youtube.com/watch?v=cCzkL9DhWEE)
 #### Summary
 Conda environments can be fantastic for managing your data science dependencies. They can also be fragile, conflict-riddled, disk-filling monsters. Wouldn't it be great if we could easily maintain, delete, and reproduce these environments on a project-by-project basis? We can, and all it takes is a little Makefile magic.
 
