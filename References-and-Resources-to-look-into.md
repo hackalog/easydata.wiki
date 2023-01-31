@@ -1,0 +1,1 @@
+* https://hex.tech (e.g. https://learn.hex.tech/docs/develop-logic/compute-model/reactive-execution)
