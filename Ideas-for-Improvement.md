@@ -30,3 +30,10 @@ elif option == 'test':
     if not local_file.exists():
         raise Exception(f"file {local_file} does not exist")
 ```
+
+## Split apart and simplify
+Use layers. 
+* Environment
+* Local Config
+* Notebooks
+* Datasets
