@@ -17,3 +17,4 @@ EasyData is a template and workflow intended to make reproducible data science e
 ## Notes to Self
 Notes to ourselves for why we did things certain ways
 * [[Conda Environment Muckery]]
+* [[Things I do repeatedly that need a better API/workflow]]
