@@ -1,1 +1,2 @@
 * https://hex.tech (e.g. https://learn.hex.tech/docs/develop-logic/compute-model/reactive-execution)
+* [Launching Direct Data Access - Stream and Upload DVC Versioned Data](https://dagshub.com/blog/launching-data-streaming-and-upload/)
